@@ -1,0 +1,2176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Летнее чтение для 8 класса</title>
+  <style>
+:root {
+  --paper: #f7f1df;
+  --ink: #202522;
+  --muted: #66705d;
+  --line: #27261f;
+  --panel: #fff9e9;
+  --soft-panel: #fbefd2;
+  --accent: #c84b3f;
+  --accent-2: #0f6a68;
+  --accent-3: #d89a24;
+  --green: #526b2d;
+  --blue: #1d5674;
+  --rose: #d9827b;
+  --shadow: 7px 7px 0 rgba(32, 37, 34, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(90deg, rgba(32, 37, 34, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(32, 37, 34, 0.026) 1px, transparent 1px),
+    radial-gradient(circle at 12% 5%, rgba(216, 154, 36, 0.18), transparent 28%),
+    linear-gradient(180deg, #fbf6e6 0%, var(--paper) 100%);
+  background-size: 22px 22px, 22px 22px, auto, auto;
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+button, input { font: inherit; }
+
+.hero {
+  min-height: 62vh;
+  display: grid;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  border-bottom: 4px solid var(--line);
+  background:
+    linear-gradient(180deg, #fff9e9 0%, #fbefd2 58%, #f7f1df 100%);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(200, 75, 63, 0.055) 0 1px, transparent 1px 100%),
+    linear-gradient(180deg, rgba(216, 154, 36, 0.075) 0 1px, transparent 1px 100%),
+    linear-gradient(114deg, transparent 0 50%, rgba(15, 106, 104, 0.14) 50% 57%, transparent 57% 100%),
+    linear-gradient(114deg, transparent 0 58%, rgba(216, 154, 36, 0.18) 58% 68%, transparent 68% 100%),
+    linear-gradient(114deg, transparent 0 69%, rgba(200, 75, 63, 0.13) 69% 76%, transparent 76% 100%),
+    linear-gradient(114deg, transparent 0 77%, rgba(82, 107, 45, 0.12) 77% 86%, transparent 86% 100%),
+    linear-gradient(114deg, transparent 0 87%, rgba(29, 86, 116, 0.1) 87% 96%, transparent 96% 100%),
+    linear-gradient(90deg, rgba(255, 249, 233, 0.92) 0%, rgba(251, 239, 210, 0.62) 58%, rgba(255, 249, 233, 0.82) 100%);
+  background-size: 34px 34px, 34px 34px, auto, auto, auto, auto, auto, auto;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero__image::after {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 3px solid rgba(39, 38, 31, 0.78);
+  box-shadow:
+    8px 8px 0 rgba(32, 37, 34, 0.08),
+    inset 0 0 0 10px rgba(255, 249, 233, 0.28);
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: min(1064px, calc(100% - 96px));
+  margin: 0 auto;
+  padding: 84px 0 88px;
+}
+
+.eyebrow, .section-kicker {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--accent-2);
+}
+
+.hero h1 {
+  max-width: 680px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 7.6vw, 6.7rem);
+  line-height: 0.96;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow:
+    3px 3px 0 rgba(216, 154, 36, 0.24);
+}
+
+.hero h1 span {
+  white-space: nowrap;
+}
+
+.hero__actions {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  margin-top: 28px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff9e9;
+  box-shadow: 4px 4px 0 rgba(32, 37, 34, 0.16);
+}
+
+.hero-books {
+  display: none;
+}
+
+.book-shelf {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  min-height: 108px;
+  padding: 0 18px 15px;
+}
+
+.book-shelf::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  border: 3px solid var(--line);
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.15), transparent 20%),
+    #7b4a24;
+  box-shadow: 5px 5px 0 rgba(32, 37, 34, 0.16);
+}
+
+.book-shelf--top {
+  display: none;
+}
+
+.book-shelf--bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.55;
+}
+
+.book {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 82px;
+  border: 3px solid var(--line);
+  border-bottom: 0;
+  background: var(--accent-2);
+  box-shadow: inset 6px 0 0 rgba(255,255,255,.16);
+}
+
+.book::before,
+.book::after,
+.book i::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  background: rgba(255, 249, 233, 0.82);
+  border-radius: 999px;
+}
+
+.book::before { top: 14px; }
+.book::after { bottom: 16px; }
+.book i::before { top: 46%; }
+
+.book i {
+  position: absolute;
+  inset: 0;
+}
+
+.book i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 12px;
+  height: 20px;
+  transform: translateX(-50%);
+  border: 2px solid rgba(255, 249, 233, 0.78);
+}
+
+.book.tall { height: 102px; }
+.book.wide { width: 44px; }
+.book.teal { background: #0f6a68; }
+.book.mustard { background: #d89a24; }
+.book.coral { background: #d9827b; }
+.book.green { background: #526b2d; }
+.book.blue { background: #1d5674; }
+.book.red { background: #c84b3f; }
+.book.cream { background: #f3dfaf; }
+
+.book.cream::before,
+.book.cream::after,
+.book.cream i::before { background: rgba(32, 37, 34, 0.64); }
+
+.book.cream i::after {
+  border-color: rgba(32, 37, 34, 0.58);
+}
+
+.tab-button, .filter-button, .route-toggle, .book-toggle, .mark-button {
+  border: 0;
+  cursor: pointer;
+}
+
+.tab-button {
+  min-width: 104px;
+  padding: 11px 17px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  font-weight: 800;
+}
+
+.tab-button.is-active {
+  color: #fff9e9;
+  background: var(--accent-2);
+}
+
+main {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 42px 0 70px;
+}
+
+.reading-rules {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.75fr) 2fr;
+  gap: 28px;
+  align-items: start;
+  padding: 28px;
+  border: 3px solid var(--line);
+  background: #fff9e9;
+  box-shadow: var(--shadow);
+}
+
+.reading-rules h2, .section-heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.rules-grid {
+  display: block;
+}
+
+.rules-list {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #354036;
+  font-size: 1.03rem;
+  font-weight: 540;
+}
+
+.rules-list li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.rules-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(216, 154, 36, 0.24);
+}
+
+.route-card, .book-card, .empty-state {
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: end;
+  padding: 24px 0;
+}
+
+.search-box {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 300px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.search-box input {
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff9e9;
+  color: var(--ink);
+  padding: 0 18px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px rgba(15, 106, 104, 0.14);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.legend {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px 7px 7px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff9e9;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.legend-item .kind {
+  width: 28px;
+  height: 28px;
+  font-size: 0.86rem;
+}
+
+.filter-button {
+  min-height: 42px;
+  min-width: 42px;
+  padding: 0 13px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff9e9;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.filter-button svg {
+  width: 27px;
+  height: 27px;
+  display: block;
+  filter:
+    drop-shadow(0 1px 0 rgba(45, 36, 35, 0.95))
+    drop-shadow(1px 0 0 rgba(45, 36, 35, 0.85))
+    drop-shadow(-1px 0 0 rgba(45, 36, 35, 0.75))
+    drop-shadow(0 5px 5px rgba(116, 73, 80, 0.14));
+}
+
+.filter-button.is-active {
+  background: var(--accent-3);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 rgba(32, 37, 34, 0.18);
+}
+
+.panel { display: none; }
+.panel.is-active { display: block; }
+.book-only.is-hidden { display: none; }
+
+.section-heading {
+  display: grid;
+  gap: 8px;
+  margin: 26px 0 22px;
+}
+
+.muted { color: var(--muted); max-width: 720px; }
+
+.routes {
+  display: grid;
+  gap: 14px;
+}
+
+.route-card {
+  overflow: hidden;
+  position: relative;
+}
+
+.route-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 12px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--accent-2) 0 38px,
+    var(--accent-3) 38px 70px,
+    var(--accent) 70px 104px,
+    var(--green) 104px 140px,
+    var(--blue) 140px 176px
+  );
+}
+
+.route-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  text-align: left;
+  padding: 22px 22px 22px 34px;
+  background: #fff9e9;
+  color: var(--ink);
+}
+
+.route-title {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.route-meta {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.route-count {
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--accent-3);
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.books {
+  display: none;
+  padding: 0 16px 18px 28px;
+  background: #f9efd8;
+}
+
+.route-card.is-open .books { display: grid; gap: 10px; }
+
+.book-card {
+  box-shadow: none;
+  border-width: 2px;
+  background: #fffdf2;
+}
+
+.book-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+}
+
+.book-title {
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.kind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: var(--accent-2);
+  font-size: 1rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.kind svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter:
+    drop-shadow(0 1px 0 rgba(45, 36, 35, 0.95))
+    drop-shadow(1px 0 0 rgba(45, 36, 35, 0.85))
+    drop-shadow(-1px 0 0 rgba(45, 36, 35, 0.75))
+    drop-shadow(0 6px 6px rgba(116, 73, 80, 0.14));
+}
+
+.book-description {
+  display: none;
+  padding: 0 16px 16px;
+  color: #394338;
+}
+
+.book-card.is-open .book-description { display: block; }
+.book-description p { margin: 10px 0 0; }
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.mark-button {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-2);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 2px 5px rgba(116, 73, 80, 0.18);
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.mark-button[data-mark="liked"] {
+  color: var(--accent);
+}
+
+.mark-button[data-mark="read"] {
+  color: var(--green);
+}
+
+.mark-button:hover {
+  transform: translateY(-1px);
+}
+
+.mark-button.is-active {
+  color: #a92f31;
+}
+
+.mark-button[data-mark="read"].is-active {
+  color: #2f672f;
+}
+
+.shelf-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 180px));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.summary-tile {
+  padding: 16px;
+  border-radius: 0;
+  background: #fff9e9;
+  border: 3px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.summary-tile strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--accent-2);
+}
+
+.summary-tile span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.shelf-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.shelf-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  padding: 18px;
+  border-radius: 0;
+  background: #fff9e9;
+  border: 3px solid var(--line);
+  box-shadow: 4px 4px 0 rgba(32, 37, 34, 0.12);
+}
+
+.shelf-card h3 {
+  margin: 4px 0 10px;
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+
+.shelf-route {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.shelf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.status-tag {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #fff9e9;
+  color: var(--accent-2);
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.empty-state {
+  padding: 24px;
+  max-width: 760px;
+}
+
+.empty-state p { margin: 0; color: var(--muted); }
+
+.no-results {
+  padding: 28px;
+  border-radius: 0;
+  border: 2px dashed var(--line);
+  color: var(--muted);
+  background: #fff9e9;
+}
+
+@media (max-width: 760px) {
+  .hero { min-height: 68vh; }
+  .hero__image {
+    background:
+      linear-gradient(90deg, rgba(200, 75, 63, 0.055) 0 1px, transparent 1px 100%),
+      linear-gradient(180deg, rgba(216, 154, 36, 0.075) 0 1px, transparent 1px 100%),
+      linear-gradient(124deg, transparent 0 46%, rgba(15, 106, 104, 0.11) 46% 55%, transparent 55% 100%),
+      linear-gradient(124deg, transparent 0 56%, rgba(216, 154, 36, 0.15) 56% 69%, transparent 69% 100%),
+      linear-gradient(124deg, transparent 0 70%, rgba(200, 75, 63, 0.12) 70% 82%, transparent 82% 100%),
+      linear-gradient(124deg, transparent 0 83%, rgba(29, 86, 116, 0.09) 83% 94%, transparent 94% 100%),
+      linear-gradient(180deg, rgba(255, 249, 233, 0.9) 0%, rgba(251, 239, 210, 0.66) 100%);
+    background-size: 28px 28px, 28px 28px, auto, auto, auto, auto, auto;
+    background-position: center;
+  }
+  .hero__image::after { inset: 14px; }
+  .hero__content {
+    width: min(100% - 56px, 1064px);
+    padding: 58px 0 68px;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    max-width: 100%;
+  }
+  .hero-books {
+    display: none;
+  }
+  .reading-rules { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .toolbar { align-items: stretch; }
+  .filter-row { justify-content: flex-start; }
+  .legend-item { font-size: 0.8rem; }
+  .route-toggle, .book-toggle { grid-template-columns: 1fr; }
+  .route-count { justify-self: start; }
+  .kind { white-space: normal; }
+  .shelf-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelf-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 980px) {
+  .hero { min-height: 64vh; }
+  .hero__content { padding-bottom: 82px; }
+  .hero h1 { max-width: 620px; }
+  .hero-books {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__image" aria-hidden="true"></div>
+    <div class="hero__content">
+      <p class="eyebrow">История через книги</p>
+      <h1>Летнее чтение<br>для <span>8 класса</span></h1>
+      <div class="hero__actions" aria-label="Разделы сайта">
+        <button class="tab-button is-active" data-tab="books">Книги</button>
+        <button class="tab-button" data-tab="shelf">Моя полка</button>
+        <button class="tab-button" data-tab="films">Фильмы</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="reading-rules book-only" aria-labelledby="rules-title">
+      <div>
+        <p class="section-kicker">Как читать</p>
+        <h2 id="rules-title">Не весь список, а свой маршрут</h2>
+      </div>
+      <div class="rules-grid" id="intro"></div>
+    </section>
+
+    <section class="toolbar book-only" aria-label="Поиск и фильтр">
+      <label class="search-box">
+        <span>Поиск</span>
+        <input id="search" type="search" placeholder="Автор, книга или тема">
+      </label>
+      <div class="filter-row" id="kindFilters" aria-label="Тип книги"></div>
+      <div class="legend" id="kindLegend" aria-label="Пояснение символов"></div>
+    </section>
+
+    <section id="booksPanel" class="panel is-active" aria-labelledby="routes-title">
+      <div class="section-heading">
+        <p class="section-kicker">Маршруты</p>
+        <h2 id="routes-title">Выберите вход в XIX век</h2>
+      </div>
+      <div class="routes" id="routes"></div>
+    </section>
+
+    <section id="shelfPanel" class="panel" aria-labelledby="shelf-title">
+      <div class="section-heading">
+        <p class="section-kicker">Личная полка</p>
+        <h2 id="shelf-title">То, что вы отметили</h2>
+        <p class="muted">Здесь сохраняются книги и фильмы, которые вы лайкнули, прочитали или посмотрели на этом устройстве.</p>
+      </div>
+      <div class="shelf-summary" id="shelfSummary"></div>
+      <div class="shelf-grid" id="shelf"></div>
+    </section>
+
+    <section id="filmsPanel" class="panel" aria-labelledby="films-title">
+      <div class="section-heading">
+        <p class="section-kicker">Фильмы</p>
+        <h2 id="films-title">Смотреть эпоху</h2>
+        <p class="muted">Здесь собраны художественные фильмы, сериалы и документальные циклы, которые помогают увидеть XIX век через костюмы, речь, быт, войну, город, власть и повседневную жизнь.</p>
+      </div>
+      <div class="routes" id="filmRoutes"></div>
+    </section>
+  </main>
+  <script>
+const readingData = {
+  "intro": [
+    "Не пытайтесь прочитать всё. Этот список устроен как несколько дорог в историю: выберите ту, которая действительно вас зацепила.",
+    "Можно взять один маршрут, а можно два. Внутри маршрута лучше соединить разные голоса: роман, научно-популярную книгу, мемуары, дневник или историческое исследование.",
+    "Большие книги не обязательно читать от первой до последней страницы. Иногда достаточно выбранных глав, если читать их внимательно и с интересом.",
+    "Во время чтения спрашивайте себя: кто говорит в этой книге, как автор смотрит на эпоху, кому он сочувствует и какие вопросы остаются после последней страницы.",
+    "Главная цель — не количество прочитанных страниц, а встреча с прошлым: живым, сложным, спорным и очень человеческим."
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "title": "От XVIII века к XIX: революция, Наполеон, новая Европа",
+      "mood": "Революции, выбор и новая политика",
+      "books": [
+        {
+          "title": "Дмитрий Бовыкин, Александр Чудинов. «Французская революция»",
+          "description": [
+            "Это современная книга о Французской революции: о том, почему рухнул Старый порядок, как революция развивалась, почему она становилась всё радикальнее и как из неё в итоге выросла наполеоновская эпоха. Здесь важно не просто запомнить даты, а увидеть революцию как живой и очень сложный процесс, в котором были идеи, страхи, надежды, политическая борьба и насилие.",
+            "Читать можно не всю книгу подряд. Лучше выбрать главы о причинах революции, 1789 годе, якобинцах, терроре и приходе Наполеона. Это хорошая книга для тех, кто хочет не просто «почувствовать эпоху», а действительно разобраться."
+          ],
+          "id": "route-1-book-1",
+          "kind": "научпоп"
+        },
+        {
+          "title": "Колин Джонс. «Падение Робеспьера: 24 часа в Париже времен Великой французской революции»",
+          "description": [
+            "Книга устроена почти как исторический триллер: автор подробно разбирает один день — 27 июля 1794 года, день падения Робеспьера. Через этот день видно, как в революционной политике работают страх, слухи, союзы, предательство, усталость от насилия и случайность.",
+            "Читать лучше тем, кому интересны не только большие причины и итоги, но и сама механика событий: как люди принимают решения, когда вокруг паника, опасность и никто не знает, что будет завтра. Хорошо читать после общего знакомства с Французской революцией, иначе некоторые имена и обстоятельства могут путаться."
+          ],
+          "id": "route-1-book-2",
+          "kind": "научпоп"
+        },
+        {
+          "title": "Чарльз Диккенс. «Повесть о двух городах»",
+          "description": [
+            "Роман о Лондоне и Париже во время Французской революции. Это книга не столько о точной истории революции, сколько о человеческой стороне событий: мести, жертве, несправедливости, страхе, любви и насилии. Диккенс показывает, как долгое унижение и жестокость Старого порядка могут обернуться новой жестокостью уже со стороны революции.",
+            "Читать стоит как художественный текст, а не как учебник. Во время чтения полезно ловить не только «что произошло», но и авторскую позицию: кому Диккенс сочувствует, чего боится, где он видит справедливость, а где — катастрофу."
+          ],
+          "id": "route-1-book-3",
+          "kind": "художественная"
+        },
+        {
+          "title": "Марк Алданов. «Девятое термидора»",
+          "description": [
+            "Роман о переломном моменте Французской революции — падении Робеспьера. Здесь много политики, разговоров, сомнений, интриг и ощущения, что история могла пойти иначе. Это не самый простой текст, зато он хорошо передаёт нерв эпохи: когда люди одновременно верят в идеи, боятся за себя и пытаются угадать, кто победит.",
+            "Читать лучше тем, кто любит интеллектуальную историческую прозу и готов не торопиться. Особенно интересно читать в паре с книгой Колина Джонса: один текст художественно осмысляет Термидор, другой показывает его как историческую реконструкцию."
+          ],
+          "id": "route-1-book-4",
+          "kind": "художественная"
+        },
+        {
+          "title": "Эндрю Робертс. «Наполеон: биография»",
+          "description": [
+            "Большая современная биография Наполеона: от Корсики и революционной Франции до империи, похода в Россию и падения. Наполеон здесь появляется не только как полководец, но и как политик, реформатор, человек огромной энергии и огромной власти.",
+            "Читать целиком необязательно: книга большая. Можно выбрать интересующие части — юность и революция, приход к власти, устройство империи, война с Россией, последние годы. Это хорошее чтение для тех, кто хочет понять, почему Наполеон стал одной из главных фигур XIX века, а не просто «великим военачальником из учебника»."
+          ],
+          "id": "route-1-book-5",
+          "kind": "биография"
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "title": "Россия между империей и обществом",
+      "mood": "Империя, общество и русская культура",
+      "books": [
+        {
+          "title": "Натан Эйдельман. «Грань веков»",
+          "description": [
+            "Книга о России на рубеже XVIII и XIX веков, о Павле I, его правлении, заговоре и тех вопросах, которые встанут перед страной в новом столетии. Эйдельман показывает не только политические события, но и атмосферу эпохи: ожидания, страхи, надежды людей, оказавшихся на переломе времени.",
+            "Читать стоит тем, кто хочет понять, каким был переход от эпохи Екатерины II к эпохе Александра I и почему многие проблемы XIX века появились задолго до восстания декабристов и Великих реформ."
+          ],
+          "id": "route-2-book-1",
+          "kind": "научпоп"
+        },
+        {
+          "title": "Натан Эйдельман. «Апостол Сергей»",
+          "description": [
+            "Книга посвящена Сергею Муравьёву-Апостолу — одному из лидеров декабристского движения. Но на самом деле это не столько биография одного человека, сколько рассказ о поколении молодых дворян, которые пытались представить себе другую Россию и были готовы ради своих убеждений идти на серьёзный риск.",
+            "Читать лучше не как рассказ о восстании 1825 года, а как историю о выборе, ответственности и цене собственных убеждений. Особенно интересно обращать внимание на то, как формировались взгляды будущих декабристов и что именно они хотели изменить."
+          ],
+          "id": "route-2-book-2",
+          "kind": "биография"
+        },
+        {
+          "title": "Юрий Тынянов. «Кюхля»",
+          "description": [
+            "Роман о Вильгельме Кюхельбекере — лицейском друге Пушкина, поэте и декабристе. Это книга о молодости, дружбе, литературе, мечтах и столкновении человека с реальностью. Кюхельбекер здесь одновременно смешной, трогательный и очень мужественный.",
+            "Читать стоит прежде всего как роман о человеке, а уже потом как книгу о декабристах. Через судьбу Кюхли хорошо видно, каким было поколение, выросшее после наполеоновских войн и мечтавшее изменить Россию."
+          ],
+          "id": "route-2-book-3",
+          "kind": "художественная"
+        },
+        {
+          "title": "Иван Тургенев. «Записки охотника»",
+          "description": [
+            "Цикл рассказов о русской деревне середины XIX века. Здесь почти нет громких политических событий, но есть крестьяне, помещики, охотники, путешествия по провинции и очень внимательный взгляд на жизнь людей в условиях крепостного права.",
+            "Читать лучше медленно, не пытаясь проглотить весь сборник сразу. Достаточно нескольких рассказов, чтобы почувствовать, как выглядела повседневная жизнь огромной части населения России и почему вопрос о крепостном праве стал одним из главных вопросов XIX века."
+          ],
+          "id": "route-2-book-4",
+          "kind": "художественная"
+        },
+        {
+          "title": "Юрий Лотман. «Беседы о русской культуре»",
+          "description": [
+            "Книга о том, как жили дворяне XIX века: как воспитывали детей, как знакомились, как вели себя на балах, зачем вызывали друг друга на дуэль и почему многие поступки героев классической литературы были совершенно понятны современникам, но кажутся странными нам.",
+            "Эту книгу не нужно читать подряд от первой страницы до последней. Лучше открывать отдельные главы по интересующим темам. Она особенно полезна тем, кто хочет глубже понимать Пушкина, Лермонтова, Гоголя, Толстого и других писателей XIX века."
+          ],
+          "id": "route-2-book-5",
+          "kind": "научпоп"
+        },
+        {
+          "title": "Александр Герцен. «Былое и думы»",
+          "description": [
+            "Одна из самых знаменитых книг русской мемуарной литературы. Герцен рассказывает о своём детстве, юности, учёбе, друзьях, политических взглядах и поисках своего места в жизни. Через его историю постепенно возникает портрет целого поколения русской образованной молодёжи.",
+            "Читать целиком необязательно. Лучше выбирать отдельные главы. Особенно интересны страницы о детстве, университете, дружбе и первых столкновениях молодого человека с государством и общественными ограничениями."
+          ],
+          "id": "route-2-book-6",
+          "kind": "мемуары"
+        }
+      ]
+    },
+    {
+      "id": "route-3",
+      "title": "Повседневность и частная жизнь",
+      "mood": "Дом, семья, детство, частная жизнь",
+      "books": [
+        {
+          "title": "Наталья Пушкарёва. «Частная жизнь русской женщины XVIII века»",
+          "description": [
+            "Книга о том, что обычно остаётся за пределами политической истории: брак, семья, материнство, любовь, воспитание, домашние обязанности, телесность, болезни, пространство дома и место женщины в обществе. Это хороший способ увидеть XVIII век не только через императриц, реформы и войны, а через повседневный опыт женщин разных сословий.",
+            "Читать можно не подряд, а по темам: например, выбрать главы о браке, воспитании, материнстве или семейной жизни. Важно смотреть не только на «как было устроено», но и на вопрос: где у женщины оставалось пространство выбора, а где её жизнь определяли семья, сословие, закон и обычай."
+          ],
+          "id": "route-3-book-1",
+          "kind": "научпоп"
+        },
+        {
+          "title": "Сергей Аксаков. «Детские годы Багрова-внука»",
+          "description": [
+            "Книга о детстве в дворянской семье конца XVIII — начала XIX века. Здесь почти нет больших исторических событий, зато очень много повседневной жизни: дом, родные, слуги, поездки, природа, болезни, страхи, первые впечатления ребёнка. Это медленный текст, но именно в этой медленности хорошо виден мир, в котором рос дворянский ребёнок.",
+            "Читать лучше не как приключенческий роман, а как погружение в чужое детство. Полезно обращать внимание на детали: кто воспитывает ребёнка, кто имеет над ним власть, кого он любит, чего боится, как устроены отношения между взрослыми, детьми и слугами."
+          ],
+          "id": "route-3-book-2",
+          "kind": "художественная"
+        },
+        {
+          "title": "Михаил Салтыков-Щедрин. «Пошехонская старина»",
+          "description": [
+            "Книга о дворянско-крепостном быте, но совсем не уютная. Здесь дом и семья показаны не как тёплое пространство детства, а как место власти, страха, грубости, зависимости и насилия. Это важный противовес красивым рассказам об усадебной культуре: Салтыков-Щедрин показывает, какой жестокой могла быть частная жизнь внутри старого порядка.",
+            "Читать лучше фрагментами: текст тяжёлый и местами неприятный, но очень сильный. Особенно интересно сравнивать его с Аксаковым: у обоих есть мир дворянского детства и усадьбы, но взгляд совершенно разный. Один текст сохраняет память о доме, другой показывает, сколько несвободы и жестокости могло прятаться за словом «дом»."
+          ],
+          "id": "route-3-book-3",
+          "kind": "художественная"
+        },
+        {
+          "title": "Джейн Остин. «Гордость и предубеждение»",
+          "description": [
+            "На первый взгляд это роман о любви и браке, но на самом деле — ещё и очень точная книга о частной жизни английского общества начала XIX века. Здесь важны наследство, репутация, доход, родственные связи, правила общения, женская зависимость и то, как семья пытается устроить будущее дочерей.",
+            "Читать стоит не только ради сюжета Элизабет и мистера Дарси. Полезно смотреть, почему брак в этом мире — не просто личное чувство, а почти единственный социальный шанс для женщины; как люди оценивают друг друга по манерам, происхождению и деньгам; где герои следуют правилам, а где пытаются сохранить свободу."
+          ],
+          "id": "route-3-book-4",
+          "kind": "художественная"
+        },
+        {
+          "title": "Шарлотта Бронте. «Джен Эйр»",
+          "description": [
+            "Роман о взрослении, одиночестве, школе, работе гувернанткой, любви и попытке женщины сохранить собственное достоинство. Джен Эйр живёт в мире, где у неё почти нет защиты: она бедная сирота, зависит от чужих решений и всё время вынуждена доказывать, что имеет право на уважение.",
+            "Читать лучше как историю внутренней самостоятельности. Здесь важно не только «что будет с Джен и мистером Рочестером», а как героиня учится говорить «нет» и отстаивать своё место в мире."
+          ],
+          "id": "route-3-book-5",
+          "kind": "художественная"
+        },
+        {
+          "title": "Игорь Зимин. «Детский мир императорских резиденций. Быт монархов и их окружение»",
+          "description": [
+            "Книга о детстве в царской семье: нянях, воспитателях, учителях, играх, наказаниях, одежде, комнатах, распорядке дня и правилах жизни внутри императорских резиденций. Это не история «обычных детей», но именно поэтому она интересна: здесь частная жизнь всё время соприкасается с политикой, двором, церемониалом и ожиданиями от будущих правителей.",
+            "Читать можно выборочно, по главам и сюжетам. Эта книга помогает увидеть, что даже семья монарха была не только семьёй, но и частью государственного устройства."
+          ],
+          "id": "route-3-book-6",
+          "kind": "научпоп"
+        }
+      ]
+    },
+    {
+      "id": "route-4",
+      "title": "Империи, колонии и «другие» истории XIX века",
+      "mood": "Колонии, путешествия и чужие голоса",
+      "books": [
+        {
+          "title": "Редьярд Киплинг. «Ким»",
+          "description": [
+            "Роман о мальчике, который живёт в Британской Индии между разными мирами: улицей, дорогой, монастырём, колониальной разведкой, местными языками и британской властью. Это увлекательная книга о путешествии, взрослении и сложной многоязычной Индии.",
+            "Читать её лучше не наивно. С одной стороны, Киплинг очень ярко показывает дороги, людей, города и ритм жизни. С другой — он пишет изнутри имперской культуры. Поэтому полезно замечать, где Индия в романе живая и сложная, а где превращается в красивый фон для британского взгляда."
+          ],
+          "id": "route-4-book-1",
+          "kind": "художественная"
+        },
+        {
+          "title": "Джозеф Конрад. «Сердце тьмы»",
+          "description": [
+            "Короткая, мрачная и очень сильная повесть о европейском колониализме в Африке. Главный герой отправляется вглубь Конго и постепенно видит, что за словами о цивилизации и прогрессе скрываются жестокость, алчность и разрушение. Это не приключенческая книга, а текст о тёмной стороне империи.",
+            "Читать стоит медленно и критически. Конрад показывает ужас колониального насилия, но сам тоже смотрит на Африку глазами европейца своего времени. Важно спрашивать: кто здесь говорит? кого мы слышим? кто остаётся почти без голоса?"
+          ],
+          "id": "route-4-book-2",
+          "kind": "художественная"
+        },
+        {
+          "title": "Чинуа Ачебе. «И пришло разрушение»",
+          "description": [
+            "Роман о жизни народа игбо в Западной Африке в конце XIX века и о столкновении местного общества с британской колониальной властью и христианскими миссионерами. Африка здесь - не фон для европейских путешественников, а самостоятельный мир со своими правилами, конфликтами, достоинством и трагедиями.",
+            "Читать особенно интересно рядом с Конрадом. У Конрада Африка часто видна через взгляд европейца, а у Ачебе африканское общество говорит изнутри. Важно замечать, что разрушение в романе приходит не в «пустое» место, а в сложный мир, который уже живёт по своим законам."
+          ],
+          "id": "route-4-book-3",
+          "kind": "художественная"
+        },
+        {
+          "title": "Лев Толстой. «Хаджи-Мурат»",
+          "description": [
+            "Один из самых сильных российских текстов о Кавказской войне. Толстой показывает человека, оказавшегося между разными силами: Российской империей, местной властью, личной честью, страхом за семью и невозможностью свободного выбора. Здесь нет простой схемы «свои — чужие»: обе стороны показаны сложно и жёстко.",
+            "Читать стоит как текст о войне, власти и достоинстве человека. Особенно важно смотреть не только на Хаджи-Мурата, но и на устройство имперской машины вокруг него: чиновников, офицеров, Николая I, военную логику и равнодушие власти к отдельной человеческой жизни."
+          ],
+          "id": "route-4-book-5",
+          "kind": "художественная"
+        },
+        {
+          "title": "Олауда Эквиано. «Удивительное повествование о жизни Олауды Эквиано»",
+          "description": [
+            "Мемуары человека, который был похищен в детстве, продан в рабство, прошёл через Атлантический мир XVIII века, затем получил свободу и стал участником борьбы против работорговли. Формально это ещё XVIII век, но без этой книги трудно понять XIX век: отмену рабства, аболиционизм, расизм, колониальную экономику и мир Атлантики.",
+            "Читать стоит как редкое свидетельство человека, который сам рассказывает о своей жизни, а не становится объектом чужого описания. Текст тяжёлый по теме, но важный: он помогает увидеть рабство не как абстрактный «исторический институт», а как разрушение конкретных человеческих жизней."
+          ],
+          "id": "route-4-book-6",
+          "kind": "мемуары"
+        },
+        {
+          "title": "Фредерик Дуглас. «Повествование о жизни Фредерика Дугласа, американского раба»",
+          "description": [
+            "Короткая и очень сильная автобиография человека, родившегося в рабстве в США, сумевшего научиться читать, бежать и стать одним из главных голосов борьбы против рабства. Это текст о насилии, самообразовании, достоинстве, свободе и силе собственного голоса.",
+            "Читать лучше целиком: книга небольшая, но очень плотная. Особенно важно обращать внимание на роль чтения и письма. Для Дугласа грамотность становится не просто навыком, а способом понять несправедливость своего положения и начать путь к свободе."
+          ],
+          "id": "route-4-book-7",
+          "kind": "мемуары"
+        },
+        {
+          "title": "Мэри Сикол. «Удивительные приключения миссис Сикол во многих странах»",
+          "description": [
+            "Мемуары ямайско-британской женщины, которая много путешествовала, занималась лечением и уходом за больными, а во время Крымской войны отправилась помогать солдатам. Это необычный голос внутри имперской истории: не генерал, не политик, не чиновник, а женщина, которая сама строит свою жизнь, перемещается по миру и действует в обстоятельствах, где от неё многого не ждут.",
+            "Читать можно как мемуары о путешествиях, войне, медицине и самостоятельности. Хорошо держать в голове вопрос: какое место в имперском мире могла занять женщина смешанного происхождения и почему её история отличается от привычных рассказов о войне и колониях?"
+          ],
+          "id": "route-4-book-8",
+          "kind": "мемуары"
+        }
+      ]
+    },
+    {
+      "id": "route-5",
+      "title": "Человек на войне и в эпоху перемен",
+      "mood": "Страх, мужество и цена перемен",
+      "books": [
+        {
+          "title": "Маргарет Митчелл. «Унесённые ветром»",
+          "description": [
+            "Большой роман о Гражданской войне в США, разрушении старого южного мира, бедности, голоде, выживании и попытке удержаться, когда привычная жизнь буквально разваливается. В центре — Скарлетт О’Хара: не идеальная и не особенно приятная героиня, но очень сильный образ человека, который любой ценой цепляется за жизнь, землю, дом и своё будущее.",
+            "Читать эту книгу нужно критически. Роман ярко показывает войну, потери и разрушение привычного уклада, но при этом романтизирует рабовладельческий Юг и часто уводит в тень судьбу enslaved people — людей, находившихся в рабстве. Поэтому важно не принимать авторскую оптику как историческую правду, а всё время задавать вопросы: чей мир здесь оплакивается? кто получает голос? что роман показывает убедительно, а что сглаживает или искажает?"
+          ],
+          "id": "route-5-book-1",
+          "kind": "художественная"
+        },
+        {
+          "title": "Лев Толстой. «Севастопольские рассказы»",
+          "description": [
+            "Три рассказа Толстого о Крымской войне и обороне Севастополя. Война здесь показана не как парад героев, а как страх, усталость, боль, ранения, смерть, солдатский быт, офицерское тщеславие и очень странное соседство мужества с растерянностью. Толстой смотрит на войну внимательно и всё меньше верит в красивую героическую риторику.",
+            "Читать лучше все три рассказа вместе: так видно, как меняется авторский взгляд. Сначала война ещё может казаться величественной, но постепенно становится всё яснее её человеческая цена. Хорошо обращать внимание на детали: что чувствуют люди перед боем, как говорят о смерти, кто пытается казаться храбрым, а кто просто делает своё дело."
+          ],
+          "id": "route-5-book-2",
+          "kind": "художественная"
+        },
+        {
+          "title": "Уильям Теккерей. «Ярмарка тщеславия»",
+          "description": [
+            "Роман о британском обществе эпохи Наполеоновских войн. Здесь есть Ватерлоо, офицеры, браки, деньги, долги, карьера, светские расчёты и люди, которые пытаются устроиться в мире, где успех часто важнее честности. Война в романе не всё время на первом плане, но она постоянно влияет на судьбы героев.",
+            "Читать стоит не как военный роман, а как книгу о людях в эпоху перемен. Особенно интересно смотреть, как война становится для одних катастрофой, для других — шансом, для третьих — фоном для продвижения, брака или игры со статусом. Теккерей довольно безжалостен к своим героям, но именно поэтому его роман хорошо показывает общество без лишней красивости."
+          ],
+          "id": "route-5-book-3",
+          "kind": "художественная"
+        },
+        {
+          "title": "Виктор Гюго. «Отверженные»",
+          "description": [
+            "Огромный роман о Франции после революции и Наполеона: бедность, каторга, полиция, милосердие, несправедливость, сиротство, городская нищета, восстание 1832 года и люди, которых общество вытолкнуло на край. Это книга не только о Жане Вальжане, но и о том, как исторические потрясения продолжают жить в судьбах обычных людей.",
+            "Читать целиком необязательно, хотя роман очень захватывает, если в него войти. Для этого маршрута особенно важны линии Жана Вальжана, Фантины, Козетты, Гавроша и баррикад. Во время чтения стоит спрашивать: кого общество считает «лишним»? почему человек становится преступником? где проходит граница между законом и справедливостью?"
+          ],
+          "id": "route-5-book-4",
+          "kind": "художественная"
+        },
+        {
+          "title": "Стивен Крейн. «Алый знак доблести»",
+          "description": [
+            "Короткий роман о Гражданской войне в США и молодом солдате, который впервые оказывается в бою. Его главный страх — не смерть, а вопрос: сможет ли он быть храбрым? не убежит ли? достоин ли он называться солдатом? Война здесь показана через внутреннее состояние человека: панику, стыд, самовнушение, желание казаться смелым и постепенное взросление.",
+            "Читать лучше как психологический текст о страхе и мужестве. Здесь важны не столько военные события, сколько то, как герой сам себя убеждает, оправдывает, обманывает и проверяет. Это хорошая книга для разговора о том, что настоящая храбрость часто совсем не похожа на красивую картинку из военных легенд."
+          ],
+          "id": "route-5-book-5",
+          "kind": "художественная"
+        },
+        {
+          "title": "Амброз Бирс. Рассказы о Гражданской войне",
+          "description": [
+            "Бирс сам участвовал в Гражданской войне в США, и его рассказы часто короткие, жёсткие и очень точные. Война у него почти никогда не выглядит красивой: она случайна, страшна, абсурдна и может разрушить человека за несколько минут. Иногда один финальный поворот полностью меняет смысл всего рассказа.",
+            "Читать лучше не весь сборник подряд, а выбрать несколько рассказов. Хорошая точка входа — «Случай на мосту через Совиный ручей». Важно читать медленно: у Бирса многое держится на деталях, напряжении и финале. После каждого рассказа стоит спрашивать: что война делает с человеческим восприятием времени, страха, памяти и реальности?"
+          ],
+          "id": "route-5-book-6",
+          "kind": "историческое исследование"
+        },
+        {
+          "title": "Луиза Мэй Олкотт. «Госпитальные очерки»",
+          "description": [
+            "Полумемуарная книга о работе медсестрой во время Гражданской войны в США. Это взгляд на войну не с поля боя, а из госпиталя: раненые, уход, усталость, боль, разговоры, письма, сострадание и тяжёлая повседневная работа тех, кто имеет дело уже с последствиями боя.",
+            "Читать стоит как свидетельство о другой стороне войны. Здесь нет генералов и больших сражений, зато видно, что война продолжается после выстрелов — в больницах, телах, письмах домой, бессонных ночах и заботе о раненых. Ещё это важный текст о женском опыте войны: о том, как женщины входили в публичное пространство через помощь, медицину и ответственность за чужую жизнь."
+          ],
+          "id": "route-5-book-7",
+          "kind": "мемуары"
+        }
+      ]
+    },
+    {
+      "id": "route-6",
+      "title": "Мир вещей, технологий и нового времени",
+      "mood": "Город, фабрика, вещи и модерность",
+      "books": [
+        {
+          "title": "Элизабет Гаскелл. «Север и Юг»",
+          "description": [
+            "Роман о столкновении двух Англий: старого, более спокойного юга и промышленного севера с фабриками, дымом, рабочими кварталами, предпринимателями и забастовками. Главная героиня Маргарет Хейл переезжает в промышленный город и постепенно учится видеть в нём не только грязь и грубость, но и живых людей, новые отношения, новые конфликты и новую силу времени. Есть здесь и про любовь;)",
+            "Читать стоит как роман о том, как промышленная революция меняет не только экономику, но и человеческие отношения. Здесь важно смотреть на город, фабрику, рабочих, хозяев, разговоры о справедливости и достоинстве. Это хорошая книга для тех, кто хочет понять, почему XIX век — это не только империи и войны, но ещё и фабричный мир, в котором рождается современное общество."
+          ],
+          "id": "route-6-book-1",
+          "kind": "художественная"
+        },
+        {
+          "title": "Элизабет Гаскелл, «Крэнфорд»",
+          "description": [
+            "Небольшая, тонкая и очень живая книга о маленьком английском городке, который живёт по старым правилам: визиты, чаепития, репутация, экономия, привычки, разговоры, маленькие страхи и маленькие радости. Но рядом уже появляется новый XIX век — железная дорога, большой город, новые связи, новая скорость жизни. Старый мир не исчезает сразу, но начинает меняться.",
+            "Читать стоит как книгу о том, как модернизация приходит в повседневность. Здесь нет громких фабричных конфликтов, как в «Севере и Юге», зато хорошо видно другое: как технические и социальные перемены переживают обычные люди, которым вовсе не хочется жить быстрее, богаче и современнее любой ценой."
+          ],
+          "id": "route-6-book-2",
+          "kind": "художественная"
+        },
+        {
+          "title": "Чарльз Диккенс. «Оливер Твист»",
+          "description": [
+            "Роман о мальчике-сироте, который проходит через работный дом, бедность, преступный Лондон, жестокость взрослых и попытки выжить в городе, где ребёнок без семьи почти никем не защищён. Это одна из самых сильных книг Диккенса о социальной стороне XIX века: о бедности, сиротстве, городском дне, благотворительности, преступности и лицемерии общества.",
+            "Читать лучше не только как приключенческую историю о бедном мальчике. Важно замечать, как устроен город: кто оказывается на улице, кто пользуется чужой беспомощностью, как взрослые говорят о «порядке» и «морали», но не всегда готовы видеть живого человека. Через «Оливера Твиста» хорошо видно, что новый город XIX века был не только пространством прогресса, но и местом очень жёсткого социального неравенства."
+          ],
+          "id": "route-6-book-3",
+          "kind": "художественная"
+        },
+        {
+          "title": "Кейт Саммерскейл. «Подозрения мистера Уичера»",
+          "description": [
+            "Документальная книга о реальном преступлении в викторианской Англии и о том, как рождается современное расследование. Здесь есть частный дом, семья, полиция, пресса, улики, подозрения, общественный интерес к преступлению и новый тип героя — детектив, который пытается собрать правду из деталей.",
+            "Читать можно почти как детектив, но важно помнить, что это не выдуманный сюжет, а реконструкция реального дела. Для маршрута книга хороша тем, что показывает XIX век через новые практики: расследование, доказательства, газетную сенсацию, вторжение публичного интереса в частную жизнь. После неё хорошо видно, что современность — это не только фабрика и железная дорога, но ещё и полиция, пресса, экспертиза и культура подозрения."
+          ],
+          "id": "route-6-book-4",
+          "kind": "документальная"
+        },
+        {
+          "title": "Билл Брайсон. «Краткая история быта и частной жизни»",
+          "description": [
+            "Очень увлекательная книга о доме и вещах: комнатах, кухне, спальне, ванной, отоплении, освещении, еде, мебели, гигиене, одежде и множестве бытовых привычек, которые кажутся нам естественными. Брайсон показывает, что за обычными предметами стоит большая история: технологии, торговля, медицина, вкусы, страхи, мода, деньги и социальные различия.",
+            "Читать можно выборочно, по главам и темам. Это хорошая книга для тех, кто не хочет начинать с войн и политических событий, но готов увидеть историю в повседневных деталях. Полезно читать с вопросом: какие привычные вещи вокруг нас на самом деле имеют длинную и совсем не очевидную историю?"
+          ],
+          "id": "route-6-book-5",
+          "kind": "научпоп"
+        }
+      ]
+    },
+    {
+      "id": "route-7",
+      "title": "Дополнительная полка: книги, не попавшие в маршруты, но помогут почувствовать XIX век",
+      "mood": "Свободное чтение по настроению",
+      "books": [
+        {
+          "title": "Гарриет Бичер-Стоу. «Хижина дяди Тома»",
+          "description": [
+            "Одна из самых известных книг о рабстве в США. В XIX веке этот роман стал важным текстом аболиционистского движения: он помог многим читателям увидеть рабство не как далёкий «исторический институт», а как систему, которая разрушает семьи, унижает человека и превращает людей в собственность.",
+            "Читать эту книгу стоит критически. Сегодня она может казаться слишком сентиментальной, а некоторые образы — устаревшими. Но именно поэтому она интересна: это не только роман о рабстве, но и пример того, как литература могла становиться политическим аргументом и влиять на общественное мнение."
+          ],
+          "id": "route-7-book-1",
+          "kind": "художественная"
+        },
+        {
+          "title": "Антон Чехов. «Остров Сахалин»",
+          "description": [
+            "Документальная книга Чехова о поездке на Сахалин, где находились каторжане и ссыльные. Чехов не просто путешествует, а фактически проводит исследование: наблюдает, записывает, считает, разговаривает с людьми, обращает внимание на быт, болезни, детей, чиновников, бедность и государственное равнодушие.",
+            "Читать лучше фрагментами. Это не художественный рассказ, а опыт внимательного взгляда на реальную жизнь людей, о которых общество предпочитало не думать. Особенно важно смотреть, как писатель становится исследователем и как литература соединяется с социальной ответственностью."
+          ],
+          "id": "route-7-book-2",
+          "kind": "документальная"
+        },
+        {
+          "title": "Артур Конан Дойл. Рассказы о Шерлоке Холмсе",
+          "description": [
+            "Рассказы о Шерлоке Холмсе — это не только детективные загадки, но и хороший способ почувствовать поздневикторианскую Англию: Лондон, газеты, железные дороги, полиция, телеграммы, частные расследования, социальные типы и веру в силу наблюдения и разума.",
+            "Читать можно любые рассказы, которые заинтересуют. Важно обращать внимание не только на разгадку, но и на мир вокруг Холмса: как устроен город, какие страхи есть у людей, почему улики, экспертиза и логика становятся такими важными именно в современном обществе XIX века."
+          ],
+          "id": "route-7-book-3",
+          "kind": "художественная"
+        },
+        {
+          "title": "Майн Рид. «Всадник без головы»",
+          "description": [
+            "Приключенческий роман о Техасе, тайне, опасности, любви, подозрениях и мире американского фронтира. Это книга с ярким сюжетом, где есть переселенцы, пустынные пространства, столкновение разных людей и ощущение границы между освоенным и неизвестным миром.",
+            "Читать стоит прежде всего как приключенческий текст, но не только ради интриги. Полезно замечать, как в романе изображаются Америка, фронтир, насилие, свобода, чужие земли и «дикий Запад». Это хороший повод поговорить о том, как литература создавала романтические мифы об освоении новых пространств."
+          ],
+          "id": "route-7-book-4",
+          "kind": "художественная"
+        },
+        {
+          "title": "Джек Лондон. «Сердца трёх»",
+          "description": [
+            "Приключенческий роман о поисках сокровищ, путешествии, опасностях, тайнах прошлого и романтических испытаниях. Это лёгкая и динамичная книга, в которой много авантюрного духа: герои отправляются в неизвестное пространство, сталкиваются с риском, соперничеством, выбором и неожиданными поворотами судьбы.",
+            "Читать стоит как приключение, но можно смотреть и шире: как в книге устроено воображение о дальних странах, сокровищах, древних тайнах и свободной жизни вне привычного порядка. Это хороший вариант для тех, кто хочет на лето не тяжёлую историческую книгу, а сюжет с движением, опасностью и романтикой путешествия."
+          ],
+          "id": "route-7-book-5",
+          "kind": "художественная"
+        },
+        {
+          "title": "Александр Дюма. «Граф Монте-Кристо»",
+          "description": [
+            "Один из самых захватывающих приключенческих романов XIX века: несправедливый приговор, тюрьма, побег, сокровища, месть, тайны и жизнь французского общества после Наполеона. В центре — Эдмон Дантес, человек, у которого отняли молодость и будущее, но который возвращается в мир уже совсем другим.",
+            "Читать эту книгу можно просто ради удовольствия: сюжет действительно затягивает. Но за приключениями хорошо видна эпоха: политика после Наполеона, страх перед переменами, значение связей, денег, репутации и положения в обществе. Это хороший вариант для тех, кто хочет почувствовать XIX век не через учебник, а через большой, яркий и очень живой роман."
+          ],
+          "id": "route-7-book-6",
+          "kind": "художественная"
+        }
+      ]
+    },
+    {
+      "id": "route-8",
+      "title": "Для тех, кто жаждет историографии по XIX веку",
+      "mood": "Эти книги пригодятся при подготовке к олимпиаде",
+      "books": [
+        {
+          "title": "Натан Эйдельман. «Революция сверху»",
+          "description": [
+            "Книга о Великих реформах Александра II и прежде всего об отмене крепостного права. Эйдельман пишет живо, но при этом показывает реформы как сложный исторический процесс: давление общества, страх власти перед переменами, сопротивление дворянства, крестьянский вопрос, бюрократическую работу и риск реформ «сверху».",
+            "Читать стоит тем, кто хочет понять XIX век глубже школьного пересказа. Особенно важно обращать внимание на главный вопрос: почему власть сама начинает реформы и почему даже необходимые преобразования оказываются неполными, болезненными и противоречивыми? Это хорошая книга для подготовки к олимпиадам, потому что учит видеть не только событие, но и проблему, разные силы и возможные оценки."
+          ],
+          "id": "route-8-book-1",
+          "kind": "историческое исследование"
+        },
+        {
+          "title": "Александр Каменский. «Российская империя в XVIII веке: традиции и модернизация»",
+          "description": [
+            "Формально книга посвящена XVIII веку, но для понимания XIX века она очень полезна: Каменский показывает, какой империей Россия подошла к новому столетию, как работали власть, дворянство, бюрократия, реформы, сословный порядок и идея модернизации. Без этого трудно понять, почему проблемы XIX века — крепостное право, отношения государства и общества, имперское управление — не возникли внезапно.",
+            "Читать можно выборочно, особенно главы о государстве, дворянстве, модернизации и устройстве империи. Это чтение для тех, кто хочет видеть длинные линии истории: не только «что произошло при Александре I или Николае I», а какие более старые механизмы продолжали действовать в XIX веке."
+          ],
+          "id": "route-8-book-2",
+          "kind": "историческое исследование"
+        },
+        {
+          "title": "Борис Миронов. «Российская империя: от традиции к модерну»",
+          "description": [
+            "Это уже серьёзная историческая работа о развитии России в XVIII — начале XX века: обществе, государстве, сословиях, демографии, экономике, праве, культуре и модернизации. Книга большая и непростая, поэтому читать её целиком восьмикласснику точно не нужно. Но отдельные главы могут быть очень полезны тем, кто готовится к олимпиадам и хочет научиться работать с исторической аргументацией.",
+            "Читать лучше фрагментами и с конкретным вопросом: например, о крепостном праве, модернизации, социальной структуре или развитии государства. Эта книга хороша тем, что показывает: историк не просто рассказывает события, а строит объяснение, работает с данными и спорит с привычными представлениями о «отсталости» или «особом пути» России."
+          ],
+          "id": "route-8-book-3",
+          "kind": "историческое исследование"
+        },
+        {
+          "title": "Доминик Ливен. «Россия против Наполеона. Борьба за Европу, 1807–1814»",
+          "description": [
+            "Книга о том, как Россия участвовала в борьбе с Наполеоном не только в 1812 году, но и в более широком европейском контексте: союзы, дипломатия, армия, стратегия, походы 1813–1814 годов и вопрос о месте России в Европе. Ливен особенно важен тем, что не сводит победу над Наполеоном только к морозам, пространству или «народной войне», а показывает работу государства, армии, снабжения, командования и международной политики.",
+            "Читать целиком необязательно: книга большая. Лучше брать отдельные главы о подготовке к войне, 1812 годе, Бородине, отступлении Наполеона и заграничных походах. Для олимпиад это очень полезный текст: он помогает видеть войну 1812 года не как отдельный героический эпизод, а как часть большой европейской войны и большой политики. Русское издание выходило в РОССПЭН в 2012 году."
+          ],
+          "id": "route-8-book-4",
+          "kind": "историческое исследование"
+        },
+        {
+          "title": "Евгений Тарле. «Нашествие Наполеона на Россию. 1812 год»",
+          "description": [
+            "Классическая советская работа о войне 1812 года. Тарле пишет ярко, уверенно и очень цельно: причины столкновения, вторжение Великой армии, Смоленск, Бородино, пожар Москвы, Тарутино, отступление Наполеона, партизанская война и значение победы. Это уже не новейшая историография, но именно поэтому книга полезна: она показывает, как долго в отечественной традиции рассказывали и объясняли 1812 год.",
+            "Читать стоит не как последнюю истину, а как важный историографический текст. Хорошо задавать вопросы: какие причины победы Тарле считает главными? как он пишет о народе, армии, Кутузове, Наполеоне? где чувствуется язык и оптика советской исторической школы? Для олимпиад это полезно, потому что помогает видеть не только факты, но и то, как менялись интерпретации войны 1812 года."
+          ],
+          "id": "route-8-book-5",
+          "kind": "историческое исследование"
+        },
+        {
+          "title": "Ричард Уортман. «Сценарии власти»",
+          "description": [
+            "Необычная книга о русских императорах и монархии. Автор показывает, что власть существует не только через законы и армию, но и через церемонии, символы, торжественные ритуалы, официальные мифы и публичные образы правителей.",
+            "Это сложная книга, и её точно не стоит читать целиком. Гораздо интереснее выбрать несколько глав и посмотреть, как Александр I, Николай I или Александр II представляли себя подданным и почему для самодержавия так важны были символы и публичные жесты."
+          ],
+          "id": "route-8-book-6",
+          "kind": "историческое исследование"
+        }
+      ]
+    }
+  ],
+  "films": []
+};
+
+  </script>
+  <script>
+const filmData = {
+  "sections": [
+    {
+      "id": "film-section-1",
+      "title": "Художественные фильмы",
+      "mood": "Исторические фильмы и экранизации",
+      "items": [
+        {
+          "id": "film-section-1-item-1",
+          "title": "«Гусарская баллада», 1962",
+          "kind": "художественный фильм",
+          "description": [
+            "Лёгкий и живой фильм о войне 1812 года, гусарской культуре, маскараде, храбрости и военной романтике. Это не столько строгий рассказ о кампании против Наполеона, сколько возможность почувствовать атмосферу эпохи: мундиры, честь, службу, дворянские представления о смелости и долге.",
+            "Смотреть стоит не только ради комедийного сюжета. Важно обращать внимание на то, как в фильме соединяются война и игра, личная храбрость и общий исторический момент, а также на то, каким советское кино видело 1812 год — праздничным, героическим и немного театральным."
+          ]
+        },
+        {
+          "id": "film-section-1-item-2",
+          "title": "«Война и мир», 1965–1967",
+          "kind": "художественный фильм",
+          "description": [
+            "Большая экранизация романа Льва Толстого о России начала XIX века, дворянской культуре, семейной жизни, Наполеоновских войнах и 1812 годе. Фильм можно смотреть целиком или фрагментами: бал, охота, Бородинское сражение, оставление Москвы — всё это помогает увидеть эпоху не только через события, но и через пространство, жесты, костюмы и ритм жизни.",
+            "Смотреть стоит как большое кинопутешествие по миру толстовского романа. Важно замечать, как по-разному показаны свет, семья, армия, война, Москва, Петербург и деревня — и как исторические события меняют людей, даже если они сначала кажутся далёкими."
+          ]
+        },
+        {
+          "id": "film-section-1-item-3",
+          "title": "«Сказ про то, как царь Пётр арапа женил», 1976",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм по мотивам пушкинского текста о России начала XVIII века, Петре I, дворянском мире, новых европейских привычках и столкновении старого с новым. Это историческая фантазия с лёгкой интонацией, но в ней хорошо чувствуется петровская эпоха: интерес к Европе, изменение быта, двор, мода, служба и новая культура поведения.",
+            "Смотреть стоит не как точный исторический источник, а как яркий образ времени перемен. Полезно обращать внимание на то, как фильм показывает «европеизацию» России: что в ней выглядит привлекательным, что смешным, что насильственным, а что воспринимается героями как шанс на новую жизнь."
+          ]
+        },
+        {
+          "id": "film-section-1-item-4",
+          "title": "«Юность Петра», 1980",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм о молодом Петре I, борьбе за власть, старой московской среде и первых шагах будущего реформатора. Здесь важна не только фигура царя, но и мир вокруг него: стрельцы, бояре, двор, военная угроза, интерес к ремёслам, кораблям и новому знанию.",
+            "Смотреть стоит как фильм о начале большого исторического поворота. Важно замечать, из какого мира вырастает петровская Россия и почему реформы оказываются связаны не только с идеями прогресса, но и с конфликтами, страхом, силой и личной волей правителя."
+          ]
+        },
+        {
+          "id": "film-section-1-item-5",
+          "title": "«Формула любви», 1984",
+          "kind": "художественный фильм",
+          "description": [
+            "Ироничная музыкальная комедия о графе Калиостро, русской усадьбе, мечтах, чудесах, разуме и чувствах. Это не строгий исторический фильм, а скорее историческая фантазия, но в ней очень хорошо переданы усадебная атмосфера, костюмы, интерьеры, дворянский быт и увлечение XVIII века загадочным, необычным и «учёным».",
+            "Смотреть стоит ради настроения эпохи и внимательной игры с историческими представлениями. Важно замечать, как фильм смеётся над желанием чуда, над модой на таинственных иностранцев и над человеческой верой в то, что жизнь можно изменить с помощью волшебной формулы."
+          ]
+        },
+        {
+          "id": "film-section-1-item-6",
+          "title": "«Барышня-крестьянка», 1995",
+          "kind": "художественный фильм",
+          "description": [
+            "Лёгкая экранизация пушкинской повести о русской дворянской провинции первой половины XIX века. Здесь есть усадьбы, соседи-помещики, семейные ожидания, романтическая интрига, игра с сословными ролями и мир, где репутация, происхождение и привычки общения очень многое значат.",
+            "Смотреть стоит как живой фильм о повседневности дворянской России. Важно обращать внимание на то, как устроены отношения между помещиками, крестьянами, родителями и детьми, а также на то, как литература и кино превращают сословный мир в комедию характеров."
+          ]
+        },
+        {
+          "id": "film-section-1-item-7",
+          "title": "«Звезда пленительного счастья», 1975",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм о декабристах, ссылке и жёнах декабристов, которые отправляются вслед за мужьями в Сибирь. Это история не только о политическом выборе, но и о верности, дворянской культуре, личной ответственности и цене убеждений в России первой половины XIX века.",
+            "Смотреть стоит как фильм о людях, для которых история становится личной судьбой. Важно замечать, как показаны долг, любовь, честь, государственная власть, наказание и память о декабристах — и почему этот сюжет стал таким важным для русской культуры."
+          ]
+        },
+        {
+          "id": "film-section-1-item-8",
+          "title": "«Молодая Виктория», 2009",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм о юной королеве Виктории, её вступлении на престол, придворной политике, браке и первых шагах самостоятельного правления. Через личную историю хорошо виден ранневикторианский мир: двор, парламент, символы власти, правила поведения и положение женщины, которая оказывается во главе государства.",
+            "Смотреть стоит как фильм о власти, взрослении и выборе внутри очень строгой системы. Важно замечать, как политика проникает в личные отношения, как устроены придворные ожидания и как создаётся образ монарха, который должен быть одновременно человеком и символом государства."
+          ]
+        },
+        {
+          "id": "film-section-1-item-9",
+          "title": "«Удивительная лёгкость» / Amazing Grace, 2006",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм о британском политике Уильяме Уилберфорсе и борьбе за отмену работорговли в Британской империи. Это история о парламенте, общественной кампании, религиозных и моральных аргументах, силе слова и долгом сопротивлении системе, которая приносит прибыль многим влиятельным людям.",
+            "Смотреть стоит как фильм о том, как меняются общественные представления о справедливости. Важно обращать внимание на то, что борьба против рабства показана не как один красивый жест, а как длительная политическая работа: речи, союзы, поражения, документы, давление общества и личная настойчивость."
+          ]
+        },
+        {
+          "id": "film-section-1-item-10",
+          "title": "«Разум и чувства», 1995",
+          "kind": "художественный фильм",
+          "description": [
+            "Экранизация романа Джейн Остин об английском обществе начала XIX века, наследстве, браке, семейных ожиданиях и положении женщин. В фильме хорошо чувствуется мир, где чувства важны, но жизнь часто определяется деньгами, происхождением, репутацией и правилами приличия.",
+            "Смотреть стоит не только как романтическую историю. Важно замечать, как устроено общество, в котором у женщин мало самостоятельных возможностей, а брак становится не только личным выбором, но и способом выжить, сохранить статус и найти своё место."
+          ]
+        },
+        {
+          "id": "film-section-1-item-11",
+          "title": "«Джейн Эйр», 2011",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм по роману Шарлотты Бронте о сироте, школе, работе гувернантки, зависимости женщины и поиске собственного достоинства. Англия XIX века здесь показана не через балы и свет, а через одиночество, труд, воспитание, дом, социальные границы и внутреннюю силу героини.",
+            "Смотреть стоит как историю о человеке, который пытается сохранить себя в мире, где положение, деньги и происхождение часто решают больше, чем характер. Важно обращать внимание на школу, профессию гувернантки, устройство дома и то, как героиня учится говорить от своего имени."
+          ]
+        },
+        {
+          "id": "film-section-1-item-12",
+          "title": "«История Дэвида Копперфилда», 2019",
+          "kind": "художественный фильм",
+          "description": [
+            "Яркая и динамичная экранизация Диккенса о взрослении, бедности, семье, труде, странных встречах и поиске своего места в викторианской Англии. Фильм показывает XIX век через детство, дорогу, город, социальные различия и множество человеческих характеров.",
+            "Смотреть стоит тем, кто хочет познакомиться с диккенсовским миром без слишком мрачной интонации. Важно замечать, как в фильме соединяются комическое и серьёзное: смешные люди, нелепые ситуации, бедность, несправедливость, дружба и надежда на то, что человек может не потеряться даже в очень сложном обществе."
+          ]
+        },
+        {
+          "id": "film-section-1-item-13",
+          "title": "«Оливер Твист», 2005",
+          "kind": "художественный фильм",
+          "description": [
+            "Экранизация романа Диккенса о сироте, работном доме, бедности, преступном Лондоне и мире людей, оказавшихся на краю общества. Фильм хорошо показывает тёмную сторону викторианской эпохи: не парадную Англию, а город, где ребёнок может остаться почти без защиты.",
+            "Смотреть стоит как фильм о социальной истории XIX века. Важно замечать, как устроены работный дом, улица, преступный мир, благотворительность и отношение общества к бедным детям — и почему Диккенс превращал такие сюжеты в литературу, которая должна была тревожить читателя."
+          ]
+        },
+        {
+          "id": "film-section-1-item-14",
+          "title": "«Отверженные», 1998",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм по роману Виктора Гюго о Франции XIX века: каторге, бедности, полиции, милосердии, несправедливости, городе и революционной памяти. История Жана Вальжана помогает увидеть эпоху через судьбу человека, который пытается начать жизнь заново, но всё время сталкивается с законом, прошлым и социальными границами.",
+            "Смотреть стоит как фильм о том, как большая история проявляется в жизни бедных, изгнанных и «лишних» людей. Важно обращать внимание на город, суд, церковь, полицию, бедность и вопрос, который Гюго ставит очень остро: что важнее — буква закона или милосердие."
+          ]
+        },
+        {
+          "id": "film-section-1-item-15",
+          "title": "«Маленькие женщины», 2019",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм о четырёх сёстрах Марч, взрослении, семье, творчестве, труде и женских возможностях в Америке XIX века. Гражданская война остаётся фоном, но через домашнюю жизнь хорошо видны ожидания эпохи: кем может быть женщина, как устроены семья, образование, любовь, деньги и самостоятельность.",
+            "Смотреть стоит как фильм о частной жизни внутри исторического времени. Важно замечать, что героини по-разному отвечают на один и тот же вопрос: как прожить свою жизнь, если общество заранее предлагает тебе очень ограниченный набор ролей."
+          ]
+        },
+        {
+          "id": "film-section-1-item-16",
+          "title": "«Дерсу Узала», 1975",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм о путешествии по Дальнему Востоку, встрече русского исследователя с охотником Дерсу Узала, природе, карте, экспедиции и разных способах понимать мир. Формально действие относится уже к рубежу XIX–XX веков, но фильм хорошо показывает позднеимперский мир: освоение пространства, научное наблюдение, границу империи и встречу культур.",
+            "Смотреть стоит как фильм о дружбе, природе и столкновении разных взглядов на мир. Важно обращать внимание на то, как разные герои видят тайгу: для одних это территория исследования и карты, для другого — живой мир, с которым нужно разговаривать и жить в согласии."
+          ]
+        },
+        {
+          "id": "film-section-1-item-17",
+          "title": "«Последний самурай», 2003",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм о Японии второй половины XIX века, модернизации Мэйдзи и столкновении старого самурайского уклада с новым государством и новой армией. Это история о традиции, военной культуре, западном влиянии, реформе и болезненном переходе общества к современности.",
+            "Смотреть стоит как фильм о том, что модернизация не бывает только технической. Важно замечать, как меняются армия, власть, одежда, обучение, представления о чести и будущем страны — и почему для одних героев новое время означает прогресс, а для других потерю целого мира."
+          ]
+        },
+        {
+          "id": "film-section-1-item-18",
+          "title": "«12 лет рабства», 2013",
+          "kind": "художественный фильм",
+          "description": [
+            "Фильм о Соломоне Нортапе, свободном чернокожем музыканте, которого похищают и продают в рабство в США XIX века. Через его историю показаны плантационный мир, право, насилие, зависимость человека от чужой власти и система, в которой человек превращается в собственность.",
+            "Смотреть стоит как очень серьёзный исторический фильм о рабстве и человеческом достоинстве. Важно обращать внимание не только на жестокость системы, но и на юридическую сторону рабства, экономический интерес, страх, молчание окружающих и попытки человека сохранить имя, память и надежду.",
+            "Игровые сериалы и мини-сериалы"
+          ]
+        },
+        {
+          "id": "film-section-1-item-19",
+          "title": "«Тобол», 2019",
+          "kind": "художественный фильм",
+          "description": [
+            "Сериал о России начала XVIII века, Сибири, Тобольске, петровском времени, границе империи, военной службе, местной власти и столкновении разных народов и интересов. Он помогает увидеть не только Петербург, двор и европейские реформы, но и дальние территории, где империя расширяется, торгует, воюет и договаривается.",
+            "Смотреть стоит как историю о том, что империя — это не только столица, но и огромные пространства с разными людьми и разными правилами жизни. Важно обращать внимание на Сибирь, военную линию, отношения с местными народами, власть на окраине и то, как петровские перемены доходят до далёких земель."
+          ]
+        },
+        {
+          "id": "film-section-1-item-20",
+          "title": "«Турецкий гамбит», 2006",
+          "kind": "художественный фильм",
+          "description": [
+            "Историко-приключенческий детектив о русско-турецкой войне 1877–1878 годов. Здесь есть фронт, разведка, штаб, дорога, слухи, шпионы и попытка понять, кому можно верить.",
+            "Смотреть стоит как историю о войне, где важны не только сражения, но и информация. Важно обращать внимание на работу штаба, роль слухов, военную логистику, отношения между армией и прессой, а также на то, как детективная интрига помогает увидеть атмосферу военного времени."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "film-section-2",
+      "title": "Игровые сериалы",
+      "mood": "Многосерийные исторические истории и экранизации",
+      "items": [
+        {
+          "id": "film-section-2-item-1",
+          "title": "«Россия молодая», 1981–1982",
+          "kind": "игровой сериал",
+          "description": [
+            "Многосерийный фильм о России конца XVII — начала XVIII века: Архангельске, море, кораблях, торговле, войне и первых шагах петровской эпохи. Здесь хорошо видно, что реформы Петра начинаются не только в столице и не только через царские указы, но и через людей дела, северную окраину, ремесло, море и столкновение разных интересов.",
+            "Смотреть стоит как историю о том, как большая политика связана с конкретными местами и людьми. Важно обращать внимание на Север, торговлю, флот, военную угрозу и на то, как новые государственные задачи меняют жизнь тех, кто оказывается далеко от дворца и столицы."
+          ]
+        },
+        {
+          "id": "film-section-2-item-2",
+          "title": "«Гардемарины, вперёд!», 1987",
+          "kind": "игровой сериал",
+          "description": [
+            "Приключенческий многосерийный фильм о молодых дворянах, службе, дружбе, дворцовых интригах и России середины XVIII века. Это не строгий рассказ о дворцовых переворотах, но эпоха здесь яркая и запоминающаяся: мундиры, дороги, тайная политика, личная честь, опасность и юношеская авантюра.",
+            "Смотреть стоит как историческое приключение, где за интригой и романтикой виден мир службы и двора. Важно обращать внимание на то, как личная верность, дружба, карьера и случай оказываются связаны с большой политикой и борьбой за власть."
+          ]
+        },
+        {
+          "id": "film-section-2-item-3",
+          "title": "«Север и Юг», BBC, 2004",
+          "kind": "игровой сериал",
+          "description": [
+            "Мини-сериал по роману Элизабет Гаскелл о промышленном городе, фабриках, рабочих, хозяевах, забастовках и столкновении разных укладов Англии XIX века. Это не только история отношений героев, но и рассказ об индустриализации, труде, социальной ответственности и цене экономических перемен.",
+            "Смотреть стоит как сериал о том, как фабричный мир меняет людей и отношения между ними. Важно обращать внимание на город, производство, условия труда, забастовку, разговоры о справедливости и на конфликт между привычным сельским укладом и новым промышленным обществом."
+          ]
+        },
+        {
+          "id": "film-section-2-item-4",
+          "title": "«Отверженные» / Les Misérables, BBC, 2018–2019",
+          "kind": "игровой сериал",
+          "description": [
+            "Шестисерийная экранизация романа Гюго без мюзикловой формы: Франция XIX века, бедность, каторга, полиция, город, милосердие и революционная память. Сериал даёт больше времени на социальную и политическую сторону сюжета: устройство бедности, силу закона, уличные волнения и жизнь людей, которых общество не хочет замечать.",
+            "Смотреть стоит как историю о том, как закон, бедность и милосердие сталкиваются в жизни одного человека и целого общества. Важно обращать внимание на город, тюрьму, полицию, церковь, уличную политику и вопрос, который Гюго задаёт постоянно: может ли человек начать заново, если общество не даёт ему такой возможности."
+          ]
+        },
+        {
+          "id": "film-section-2-item-5",
+          "title": "«Шерлок Холмс и доктор Ватсон», 1979–1986",
+          "kind": "игровой сериал",
+          "description": [
+            "Советский цикл фильмов о Шерлоке Холмсе — удачный способ увидеть викторианскую Англию через детектив. Здесь важны не только загадки, но и город, газеты, полиция, железные дороги, клубы, домашние интерьеры, социальные типы и вера XIX века в наблюдение, логику и след.",
+            "Смотреть стоит не только ради расследований. Важно замечать, как устроен Лондон, как люди передвигаются, читают новости, обращаются к полиции, нанимают частного сыщика и почему в XIX веке так важными становятся улики, экспертиза и умение внимательно смотреть на мир."
+          ]
+        },
+        {
+          "id": "film-section-2-item-6",
+          "title": "«Хорнблауэр» / Hornblower, 1998–2003",
+          "kind": "игровой сериал",
+          "description": [
+            "Цикл о молодом офицере Королевского флота в эпоху Французских революционных и Наполеоновских войн. Здесь есть море, корабельная дисциплина, командование, страх, долг, военная карьера и взросление через ответственность.",
+            "Смотреть стоит как историю о войне на море и о том, как человек учится принимать решения в опасных обстоятельствах. Важно обращать внимание на устройство корабля, отношения между офицерами и матросами, дисциплину, навигацию и то, как имперская политика превращается в ежедневный труд команды."
+          ]
+        },
+        {
+          "id": "film-section-2-item-7",
+          "title": "«Джон Адамс» / John Adams, 2008",
+          "kind": "игровой сериал",
+          "description": [
+            "Мини-сериал об Американской революции, политике XVIII века, спорах о независимости, дипломатии и рождении нового государства. Он показывает революцию не только как войну или протест, но и как работу юристов, политиков и дипломатов, которые пытаются придумать правила новой страны.",
+            "Смотреть стоит как сериал о том, что государство создаётся не сразу и не само собой. Важно обращать внимание на споры, документы, переговоры, союзников, страхи и компромиссы — всё то, из чего складывается политическая история, когда старый порядок уже не работает, а новый ещё только нужно построить."
+          ]
+        },
+        {
+          "id": "film-section-2-item-8",
+          "title": "«Граф Монте-Кристо» / Le Comte de Monte-Cristo, 1998",
+          "kind": "игровой сериал",
+          "description": [
+            "Мини-сериал по роману Дюма: ложное обвинение, тюрьма, аббат Фариа, побег, богатство, возвращение и месть. Франция XIX века здесь видна через политику после Наполеона, светское общество, деньги, репутацию, связи и желание человека восстановить справедливость своими руками.",
+            "Смотреть стоит как большое историческое приключение о том, как прошлое возвращается и меняет судьбы людей. Важно замечать не только интригу, но и социальный мир вокруг Дантеса: суд, тюрьму, карьеру, богатство, свет, семейные связи и цену мести."
+          ]
+        },
+        {
+          "id": "film-section-2-item-9",
+          "title": "«Азазель», 2002",
+          "kind": "игровой сериал",
+          "description": [
+            "Исторический детектив о молодом Эрасте Фандорине и позднеимперской России второй половины XIX века. В сериале есть канцелярия, сыск, чиновничество, город, тайные общества, железные дороги, европейские связи и ощущение мира, где за внешним порядком скрываются сложные политические и личные интриги.",
+            "Смотреть стоит как детектив о России на пороге нового времени. Важно замечать, как показаны город, государственная служба, полиция, молодые чиновники, международные связи и тревожное чувство, что привычный порядок уже не так прочен, как кажется."
+          ]
+        },
+        {
+          "id": "film-section-2-item-10",
+          "title": "«Моби Дик» / Moby Dick, 2011",
+          "kind": "игровой сериал",
+          "description": [
+            "Двухсерийная экранизация романа Мелвилла о китобойном судне, капитане Ахаве и охоте на белого кита. Это XIX век за пределами привычной Европы: море, китобойный промысел, труд на корабле, опасность, одержимость и мир людей, которые живут между портом и океаном.",
+            "Смотреть стоит как историю о морской жизни, тяжёлом труде и человеческой одержимости. Важно обращать внимание на корабль как отдельный мир: команду, дисциплину, риск, промысел, зависимость людей от природы и то, как дальние моря были частью экономики XIX века."
+          ]
+        },
+        {
+          "id": "film-section-2-item-11",
+          "title": "«Крэнфорд», BBC, 2007–2009",
+          "kind": "игровой сериал",
+          "description": [
+            "Сериал о маленьком английском городке XIX века, где жизнь строится вокруг визитов, слухов, соседства, привычек, старых правил и осторожных перемен. Здесь нет больших сражений и громкой политики, зато хорошо видна повседневная ткань эпохи: дом, чай, письма, репутация, местные традиции и страх перед новшествами.",
+            "Смотреть стоит как сериал о том, как история входит в обычную жизнь тихо и постепенно. Важно замечать, как люди держатся за привычный порядок, как относятся к железной дороге, новым деньгам, врачам, соседям и переменам, которые сначала кажутся почти нарушением мира."
+          ]
+        },
+        {
+          "id": "film-section-2-item-12",
+          "title": "«Улица милосердия» / Mercy Street, 2016–2017",
+          "kind": "игровой сериал",
+          "description": [
+            "США времён Гражданской войны: госпиталь северян в занятом городе, врачи, медсёстры, раненые, сторонники разных сторон, рабство, медицина и война как повседневная работа. Это история не столько о поле боя, сколько о больнице, где последствия войны видны каждый день.",
+            "Смотреть стоит как сериал о войне через людей, которые лечат, спорят, страдают и пытаются сохранить человеческое отношение друг к другу. Важно обращать внимание на медицину XIX века, госпитальный быт, отношения Севера и Юга, тему рабства и то, как гражданская война проходит не только по фронту, но и через дома, семьи и тела людей."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "film-section-3",
+      "title": "Документальные фильмы и сериалы",
+      "mood": "Документальные циклы и живая история",
+      "items": [
+        {
+          "id": "film-section-3-item-1",
+          "title": "«Российская империя», 2000–2003",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Документальный цикл Леонида Парфёнова о России от Петра I до Николая II. Он хорошо подходит как общий каркас по XVIII–XIX векам: правители, реформы, войны, двор, столицы, имперское расширение, культура и повседневность.",
+            "Смотреть стоит не подряд, а выборочно — те серии, которые связаны с нужной темой. Важно обращать внимание не только на события и даты, но и на то, как в фильме объясняется устройство империи: власть, территория, армия, двор, бюрократия и отношения России с Европой."
+          ]
+        },
+        {
+          "id": "film-section-3-item-2",
+          "title": "«Романовы», 2013",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Документально-игровой сериал о династии Романовых и русском самодержавии. В нём есть реконструкции, графика и анимация, поэтому он может быть удобнее для первого знакомства с темой, чем классический лекционный документальный фильм.",
+            "Смотреть стоит прежде всего серии про XVIII век, Петра I, Екатерину II и империю XIX века. Важно замечать, как сериал показывает власть: не только как личные решения правителей, но и как систему символов, ритуалов, наследования, конфликтов и государственных интересов."
+          ]
+        },
+        {
+          "id": "film-section-3-item-3",
+          "title": "«1812», 2012",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Четырёхсерийный документальный цикл об Отечественной войне 1812 года: вторжении Наполеона, Бородине, отступлении русской армии, оставлении Москвы и изгнании французов. В фильме используются постановочные сцены и компьютерная графика, поэтому он хорошо работает как визуальное дополнение к теме войны 1812 года.",
+            "Смотреть стоит как попытку собрать военную кампанию в целую картину. Важно обращать внимание на стратегию, пространство, снабжение, решения командующих и на то, как война постепенно превращается из столкновения армий в испытание для всего общества."
+          ]
+        },
+        {
+          "id": "film-section-3-item-4",
+          "title": "«1812–1815. Заграничный поход», 2014",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Документальный сериал о событиях после Отечественной войны 1812 года: русская армия выходит за пределы империи, война против Наполеона продолжается в Европе, а финалом становится взятие Парижа. Этот сюжет важен, потому что он показывает 1812 год не как отдельную «русскую победу», а как часть большой европейской войны.",
+            "Смотреть стоит как продолжение разговора о Наполеоновской эпохе. Важно обращать внимание на то, как меняются цели войны: сначала защита России, потом освобождение Европы от власти Наполеона, союзная дипломатия, движение армий через разные страны и новое место России в европейской политике."
+          ]
+        },
+        {
+          "id": "film-section-3-item-5",
+          "title": "«Дело декабристов», 2016",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Документально-игровой фильм о восстании декабристов 1825 года и причинах его провала. Это хороший вариант к теме первой четверти XIX века: офицерская среда после победы над Наполеоном, тайные общества, спор о будущем России, присяга, Сенатская площадь и столкновение политической мечты с реальностью власти.",
+            "Смотреть стоит как попытку разобраться не только в том, что произошло, но и в том, почему восстание оказалось так плохо подготовлено. Важно обращать внимание на разрыв между идеями и действиями, на военную дисциплину, нерешительность, роль случайности и то, как государство после 1825 года начинает иначе относиться к политическому несогласию."
+          ]
+        },
+        {
+          "id": "film-section-3-item-6",
+          "title": "«Красуйся, град Петров!», 2011–2015",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Документальный цикл об архитектурных памятниках Петербурга, дворцах, особняках, мостах, ансамблях и архитекторах. Для нашего списка его лучше смотреть выборочно: особенно хорошо подойдут серии про Царское Село, Петергоф, Павловск, Ораниенбаум, Кваренги, Монферрана, Росси и городское пространство XVIII–XIX веков.",
+            "Смотреть стоит как фильм о том, как история страны становится видимой в камне, фасадах, площадях и дворцах. Важно обращать внимание на то, как архитектура связана с властью, вкусом, модой, имперским образом России и повседневной жизнью города."
+          ]
+        },
+        {
+          "id": "film-section-3-item-7",
+          "title": "Empire of the Tsars: Romanov Russia with Lucy Worsley, 2016",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Британский документальный сериал о Романовых. Для нашего списка он интересен тем, что показывает российскую историю со стороны: Петра I, Екатерину II, двор, империю, конфликт с Наполеоном и европейский взгляд на российскую власть.",
+            "Смотреть стоит не как замену российским материалам, а как другую оптику. Важно замечать, что именно кажется важным иностранному рассказчику: жестокость власти, масштаб территории, придворная культура, реформы, военная сила и образ России в европейском воображении."
+          ]
+        },
+        {
+          "id": "film-section-3-item-8",
+          "title": "Napoleon, BBC, 2015",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Трёхсерийный документальный сериал о Наполеоне. Он подходит для маршрута про Французскую революцию, Наполеоновские войны и новую Европу: здесь Наполеон показан не только как полководец, но и как политик, человек огромных амбиций и создатель имперского проекта.",
+            "Смотреть стоит как историю о том, как личная энергия и талант могут изменить карту Европы, но не отменяют ограничений времени. Важно обращать внимание на связь между революцией, армией, властью, пропагандой, реформами и войной, которая постепенно поглощает почти весь континент."
+          ]
+        },
+        {
+          "id": "film-section-3-item-9",
+          "title": "The French Revolution, 2005",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Документальный фильм о Французской революции: кризисе монархии, падении старого порядка, радикализации, терроре и рождении новой политической культуры. Это яркий обзор, который помогает быстро увидеть основные повороты революционного процесса.",
+            "Смотреть стоит критически: фильм драматизирует события и неизбежно многое упрощает. Важно обращать внимание на то, как меняются участники революции, почему надежды на свободу и равенство приводят не только к реформам, но и к насилию, страху и борьбе за власть."
+          ]
+        },
+        {
+          "id": "film-section-3-item-10",
+          "title": "Victorian Farm, 2009",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия встречается, но доступ может зависеть от платформы.",
+            "Документальный проект живой истории о викторианской ферме. Историки и археологи воссоздают сельскую жизнь XIX века: работу, инструменты, еду, одежду, хозяйство, животных, сезонный труд и домашние обязанности.",
+            "Смотреть стоит как фильм о повседневности, которую трудно почувствовать по учебнику. Важно замечать, сколько труда стояло за обычной едой, одеждой, чистотой, отоплением и хозяйством — и как технические новинки постепенно меняли жизнь даже вдали от больших городов."
+          ]
+        },
+        {
+          "id": "film-section-3-item-11",
+          "title": "Victorian Pharmacy, 2010",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Короткий документальный сериал о викторианской аптеке, медицине, лекарствах, химии, гигиене и представлениях о здоровье в XIX веке. Он хорошо подходит для темы науки, города и повседневной жизни: болезнь здесь показана не абстрактно, а через реальные практики лечения.",
+            "Смотреть стоит как историю о том, как менялись знания о теле и здоровье. Важно обращать внимание на границу между наукой, опытом, рекламой, суеверием и коммерцией: аптека XIX века была одновременно местом помощи, эксперимента и торговли надеждой."
+          ]
+        },
+        {
+          "id": "film-section-3-item-12",
+          "title": "Victorian Slum House / Victorian Slum, 2016",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Документальный проект о жизни бедных районов Лондона во второй половине XIX века. Участники живут и работают в реконструированной викторианской трущобе, проходя через разные десятилетия — от 1860-х к началу XX века.",
+            "Смотреть стоит как материал о бедности, труде, жилье и социальной уязвимости. Важно замечать, как люди зарабатывали, где жили, от чего зависели, почему выбраться из бедности было так трудно и как индустриальный город создавал не только богатство, но и тяжёлые условия жизни."
+          ]
+        },
+        {
+          "id": "film-section-3-item-13",
+          "title": "Full Steam Ahead, 2016",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Документальный сериал о том, как железные дороги изменили Британию XIX века. Речь идёт не только о паровозах, но и о труде, еде, отдыхе, торговле, промышленности, передвижении и новом ощущении расстояния.",
+            "Смотреть стоит как фильм о технологии, которая перестраивает всё общество. Важно обращать внимание на то, как железные дороги меняют время, пространство, работу, рынки, путешествия и повседневные привычки людей — от рабочих до пассажиров."
+          ]
+        },
+        {
+          "id": "film-section-3-item-14",
+          "title": "The Supersizers Go… Regency / Victorian, 2008",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия встречается как «Отчаянные дегустаторы…», но доступ конкретных серий может зависеть от платформы.",
+            "Две серии из проекта о пищевой культуре разных эпох: эпохе Регентства и викторианской Англии. Через еду здесь видны стол, тело, мода, правила поведения, достаток, медицина, социальные различия и представления о приличии.",
+            "Смотреть стоит как необычный и довольно живой способ говорить о прошлом. Важно замечать, что еда — это не просто меню, а часть социальной истории: кто что ест, кто готовит, кто прислуживает, что считается роскошью, что вредным, а что нормальным для своего времени."
+          ]
+        },
+        {
+          "id": "film-section-3-item-15",
+          "title": "The Victorian Kitchen Garden, 1987",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Документальный сериал о восстановлении викторианского сада при загородном доме. Он показывает труд садовников, сезонность, теплицы, выращивание овощей и фруктов, технологии ухода за растениями и устройство большого хозяйства.",
+            "Смотреть стоит как фильм о скрытой стороне красивой усадебной жизни. Важно обращать внимание на то, сколько знаний и физической работы требовалось, чтобы поддерживать «естественную» красоту сада и постоянное изобилие на столе."
+          ]
+        },
+        {
+          "id": "film-section-3-item-16",
+          "title": "The Civil War, 1990",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Большой документальный сериал о Гражданской войне в США. Он нужен для американского XIX века: рабство, раскол страны, армия, политика, письма, личные свидетельства и память о войне.",
+            "Смотреть стоит выборочно, отдельными сериями или фрагментами. Важно обращать внимание на то, как война показана через документы и голоса людей: письма солдат, речи политиков, фотографии, карты и воспоминания помогают увидеть не только ход боевых действий, но и опыт общества, которое раскололось надвое."
+          ]
+        },
+        {
+          "id": "film-section-3-item-17",
+          "title": "The West, 1996",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия может быть недоступна; возможно, потребуется английский язык или субтитры.",
+            "Документальный сериал об истории американского Запада: коренных народах, переселенцах, фронтире, железных дорогах, золоте, армии, насилии, мифах и реальной цене расширения США на запад.",
+            "Смотреть стоит как противовес романтическому образу «дикого Запада». Важно замечать, как создаётся миф о свободном пространстве и что за ним скрывается: борьба за землю, вытеснение коренных народов, государственная политика, бизнес, насилие и память о завоевании."
+          ]
+        },
+        {
+          "id": "film-section-3-item-18",
+          "title": "«Египет» / Egypt: Rediscovering a Lost World, BBC, 2005",
+          "kind": "документальный фильм/сериал",
+          "description": [
+            "Русская версия встречается, но доступ может зависеть от платформы.",
+            "Документально-игровой сериал о том, как европейские исследователи заново открывали Древний Египет в XIX — начале XX века. В центре — три сюжета: поиски гробницы Тутанхамона Говардом Картером, открытия Джованни Бельцони и расшифровка иероглифов Жаном-Франсуа Шампольоном.",
+            "Смотреть стоит как сериал не только о Древнем Египте, но и об истории науки, археологии и европейского взгляда на древние цивилизации. Важно обращать внимание на то, как находки становятся историческим знанием: кто ищет, кто финансирует раскопки, как читаются надписи, как возникает слава исследователя и какие вопросы остаются за кадром."
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+  </script>
+  <script>
+const storageKey = "history-reading-8-marks";
+
+const state = {
+  search: "",
+  kind: "all",
+  marks: loadMarks(),
+};
+
+const introEl = document.querySelector("#intro");
+const routesEl = document.querySelector("#routes");
+const filtersEl = document.querySelector("#kindFilters");
+const legendEl = document.querySelector("#kindLegend");
+const searchEl = document.querySelector("#search");
+const tabButtons = document.querySelectorAll(".tab-button");
+const bookOnlyBlocks = document.querySelectorAll(".book-only");
+const booksPanel = document.querySelector("#booksPanel");
+const shelfPanel = document.querySelector("#shelfPanel");
+const filmsPanel = document.querySelector("#filmsPanel");
+const filmRoutesEl = document.querySelector("#filmRoutes");
+const shelfEl = document.querySelector("#shelf");
+const shelfSummaryEl = document.querySelector("#shelfSummary");
+
+const normalize = (value) => value.toLocaleLowerCase("ru-RU");
+const kindIcons = {
+  "биография": `
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="bio-g" x1="10" y1="6" x2="38" y2="42"><stop stop-color="#f7cf9b"/><stop offset=".52" stop-color="#d98a93"/><stop offset="1" stop-color="#8f5162"/></linearGradient></defs>
+      <ellipse cx="24" cy="24" rx="15.8" ry="18.2" fill="#fff3e4"/>
+      <ellipse cx="24" cy="24" rx="13.2" ry="15.4" fill="url(#bio-g)" opacity=".24"/>
+      <path d="M29.6 12.3c-5.2-2.4-10.8.8-11.6 6.2-.4 2.8.6 5.1 2.8 6.9-1.7 3.4-4.2 5.8-7.3 7.6 5.4 4.3 14.5 4.6 21.2-.7-4.8-.8-7.6-3.1-8.6-6.8 2.2-.8 3.8-2.8 4.3-5.4l3.1-1.2c-.6-3.2-1.8-5.3-3.9-6.6Z" fill="#5a2538"/>
+      <path d="M18.8 17.9c1.7-4 6.2-6 10.3-4.4" fill="none" stroke="#f8d3aa" stroke-width="2.2" stroke-linecap="round" opacity=".95"/>
+      <path d="M30 12.6c-2.9 3.3-6.1 4.9-10 4.8 1.5-4.4 6.2-6.8 10-4.8Z" fill="#24151c" opacity=".92"/>
+      <path d="M22.8 20.4c1.8.4 3.2.1 4.5-.8" fill="none" stroke="#f2c9a7" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+      <path d="M24.8 23.2c.7.3 1.4.3 2-.1" fill="none" stroke="#f2c9a7" stroke-width="1.2" stroke-linecap="round" opacity=".88"/>
+    </svg>`,
+  "документальная": `
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="doc-g" x1="12" y1="5" x2="35" y2="43"><stop stop-color="#fff2d9"/><stop offset=".55" stop-color="#e3b7aa"/><stop offset="1" stop-color="#b97882"/></linearGradient></defs>
+      <path d="M14 6.5h15l7 7v28H14z" fill="url(#doc-g)"/>
+      <path d="M29 6.5v8h7" fill="#fff8ef" opacity=".7"/>
+      <path d="M19 18h12M19 23h11M19 28h8" stroke="#8f5162" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+      <circle cx="31.5" cy="33.5" r="4.6" fill="#c7556f"/>
+      <path d="M29.6 38.1 31.5 36l1.9 2.1 1-6.1h-5.8z" fill="#8f5162"/>
+      <path d="M16 8.5h11" stroke="#fffaf4" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+    </svg>`,
+  "историческое исследование": `
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="ink-g" x1="9" y1="21" x2="28" y2="42"><stop stop-color="#d49b73"/><stop offset=".5" stop-color="#8f5162"/><stop offset="1" stop-color="#3c2c48"/></linearGradient></defs>
+      <path d="M12.7 29.4h13.6c2.2 0 4 1.8 4 4v5.1H8.7v-5.1c0-2.2 1.8-4 4-4Z" fill="url(#ink-g)"/>
+      <path d="M13.2 29.4c.6-3.2 2.9-5 6.4-5s5.8 1.8 6.3 5" fill="#fff1dc" opacity=".68"/>
+      <path d="M13.5 34.8h11.8" stroke="#fff4e6" stroke-width="1.8" stroke-linecap="round" opacity=".74"/>
+      <path d="M22.9 35.5C33.6 27.3 41.8 16.6 43 4.6 31.4 7.7 25.3 16.7 24.7 31c4.2-2 8.1-5.7 11.7-11-2.3 6-5.7 11.2-10.3 15.6Z" fill="#fff0bf"/>
+      <path d="M22.9 35.5C31.1 25.5 37.8 15.2 43 4.6" fill="none" stroke="#2f2433" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M28.6 28.5 24.6 30M31.6 24.7 26.3 26.7M34.6 20.3 28.5 23M37.2 15.8 31.1 18.8M39.5 11.3 33.9 14.4" stroke="#5a2538" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M31.2 29.2 28.8 34.6M34.2 24.5l-1.9 5.6M36.7 19.7l-1.4 5.1" stroke="#5a2538" stroke-width="1.15" stroke-linecap="round" opacity=".85"/>
+    </svg>`,
+  "мемуары": `
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="candle-g" x1="19" y1="13" x2="29" y2="42"><stop stop-color="#fff6dc"/><stop offset=".54" stop-color="#efb1b2"/><stop offset="1" stop-color="#9a719c"/></linearGradient></defs>
+      <path d="M24 4.8c3.8 4.4 3.2 8.1 0 11.2-3.2-3.1-3.8-6.8 0-11.2Z" fill="#e98f55"/>
+      <path d="M24 8.8c1.6 2.2 1.3 4.1 0 5.8-1.3-1.7-1.6-3.6 0-5.8Z" fill="#fff5c9"/>
+      <rect x="20.3" y="16.5" width="7.4" height="22.2" rx="1.6" fill="url(#candle-g)"/>
+      <path d="M20.3 16.8c2.2.8 5.2.8 7.4 0" stroke="#5a2538" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+      <path d="M22.2 21.8v10.5" stroke="#fff7eb" stroke-width="1.7" stroke-linecap="round" opacity=".82"/>
+      <path d="M11.2 38.8c2.8 3.4 7.3 5.2 12.9 5.2s10-1.8 12.7-5.2c-3.1-1.6-7.3-2.4-12.8-2.4s-9.8.8-12.8 2.4Z" fill="#8d6a98"/>
+      <ellipse cx="24" cy="38.6" rx="12.8" ry="3.6" fill="#b78aa4"/>
+      <path d="M14.7 38.3c4.8 1.5 13.6 1.5 18.5 0" stroke="#fff1df" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+    </svg>`,
+  "научпоп": `
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="pop-g" x1="9" y1="8" x2="40" y2="40"><stop stop-color="#f6dfb1"/><stop offset=".5" stop-color="#c8b7e8"/><stop offset="1" stop-color="#75b6b0"/></linearGradient></defs>
+      <circle cx="21" cy="20" r="11" fill="url(#pop-g)"/>
+      <circle cx="21" cy="20" r="7.2" fill="#fff8f3" opacity=".65"/>
+      <path d="M29.5 28.5 40 39" stroke="#8f5162" stroke-width="5" stroke-linecap="round"/>
+      <path d="M15.5 17.5c1.6-3.2 5.6-4.6 8.8-3" stroke="#fffaf4" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+      <path d="M18 22h7" stroke="#7e687d" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    </svg>`,
+  "художественная": `
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="fic-g" x1="8" y1="8" x2="39" y2="40"><stop stop-color="#ffe1a5"/><stop offset=".45" stop-color="#e28ba0"/><stop offset="1" stop-color="#9a6bb2"/></linearGradient></defs>
+      <path d="M8 13.5c6.5-2.4 11.7-1.6 16 2.2 4.3-3.8 9.5-4.6 16-2.2v25c-6.4-2.2-11.8-1.3-16 2.4-4.2-3.7-9.6-4.6-16-2.4z" fill="url(#fic-g)"/>
+      <path d="M24 15.7v25.2" stroke="#fff8ef" stroke-width="2.2" opacity=".75"/>
+      <path d="M13 20h7M13 25h7M28 20h7M28 25h6" stroke="#fff8ef" stroke-width="2" stroke-linecap="round" opacity=".78"/>
+      <path d="M36 8.5 37.5 12l3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#fff4c8"/>
+    </svg>`,
+};
+
+function loadMarks() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveMarks() {
+  localStorage.setItem(storageKey, JSON.stringify(state.marks));
+}
+
+function getMark(bookId) {
+  return state.marks[bookId] || { liked: false, read: false };
+}
+
+function setMark(bookId, field) {
+  const mark = getMark(bookId);
+  const next = { ...mark, [field]: !mark[field] };
+  if (!next.liked && !next.read) {
+    delete state.marks[bookId];
+  } else {
+    state.marks[bookId] = next;
+  }
+  saveMarks();
+}
+
+function flatBooks() {
+  return readingData.routes.flatMap((route) => route.books.map((book) => ({ ...book, routeTitle: route.title })));
+}
+
+function flatFilms() {
+  if (typeof filmData === "undefined") return [];
+  return filmData.sections.flatMap((section) => section.items.map((film) => ({
+    ...film,
+    kind: "фильм",
+    routeTitle: section.title,
+  })));
+}
+
+function renderIntro() {
+  introEl.innerHTML = `
+    <ul class="rules-list">
+      ${readingData.intro.map((text) => `<li>${text}</li>`).join("")}
+    </ul>
+  `;
+}
+
+function allKinds() {
+  const kinds = new Set();
+  readingData.routes.forEach((route) => route.books.forEach((book) => kinds.add(book.kind)));
+  return ["all", ...Array.from(kinds).sort((a, b) => a.localeCompare(b, "ru"))];
+}
+
+function renderFilters() {
+  const labels = { all: "все" };
+  filtersEl.innerHTML = allKinds().map((kind) => `
+    <button class="filter-button ${state.kind === kind ? "is-active" : ""}" data-kind="${kind}" title="${labels[kind] || kind}" aria-label="${labels[kind] || kind}">
+      ${labels[kind] || kindIcons[kind] || "•"}
+    </button>
+  `).join("");
+}
+
+function renderLegend() {
+  legendEl.innerHTML = allKinds().filter((kind) => kind !== "all").map((kind) => `
+    <span class="legend-item">
+      <span class="kind" aria-hidden="true">${kindIcons[kind] || "•"}</span>
+      <span>${kind}</span>
+    </span>
+  `).join("");
+}
+
+function bookMatches(book, route) {
+  const haystack = normalize([route.title, route.mood, book.title, book.kind, ...book.description].join(" "));
+  const matchesSearch = !state.search || haystack.includes(normalize(state.search));
+  const matchesKind = state.kind === "all" || book.kind === state.kind;
+  return matchesSearch && matchesKind;
+}
+
+function renderRoutes() {
+  const routeHtml = readingData.routes.map((route) => {
+    const books = route.books.filter((book) => bookMatches(book, route));
+    if (!books.length) return "";
+    return `
+      <article class="route-card" id="${route.id}">
+        <button class="route-toggle" type="button" aria-expanded="false">
+          <span>
+            <span class="route-title">${route.title}</span>
+            <span class="route-meta">${route.mood}</span>
+          </span>
+          <span class="route-count" aria-label="Количество книг">${books.length}</span>
+        </button>
+        <div class="books">
+          ${books.map((book) => `
+            <article class="book-card" id="${book.id}">
+              <button class="book-toggle" type="button" aria-expanded="false">
+                <span class="book-title">${book.title}</span>
+                ${renderKind(book.kind)}
+              </button>
+              <div class="book-description">
+                ${book.description.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+                ${renderBookActions(book)}
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  routesEl.innerHTML = routeHtml || `<div class="no-results">По этому запросу ничего не нашлось. Попробуйте другое слово или сбросьте фильтр.</div>`;
+}
+
+function renderFilms() {
+  if (!filmRoutesEl || typeof filmData === "undefined") return;
+  filmRoutesEl.innerHTML = filmData.sections.map((section) => `
+    <article class="route-card film-section" id="${section.id}">
+      <button class="route-toggle" type="button" aria-expanded="false">
+        <span>
+          <span class="route-title">${section.title}</span>
+          <span class="route-meta">${section.mood}</span>
+        </span>
+        <span class="route-count" aria-label="Количество фильмов">${section.items.length}</span>
+      </button>
+      <div class="books">
+        ${section.items.map((film) => `
+          <article class="book-card film-card" id="${film.id}">
+            <button class="book-toggle" type="button" aria-expanded="false">
+              <span class="book-title">${film.title}</span>
+            </button>
+            <div class="book-description">
+              ${film.description.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+              ${renderBookActions(film)}
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderKind(kind) {
+  return `<span class="kind" title="${kind}" aria-label="${kind}">${kindIcons[kind] || "•"}</span>`;
+}
+
+function renderBookActions(book) {
+  const mark = getMark(book.id);
+  return `
+    <div class="book-actions" aria-label="Отметки для книги">
+      <button class="mark-button ${mark.liked ? "is-active" : ""}" type="button" data-book-id="${book.id}" data-mark="liked" title="Нравится" aria-label="Нравится">
+        ♥
+      </button>
+      <button class="mark-button ${mark.read ? "is-active" : ""}" type="button" data-book-id="${book.id}" data-mark="read" title="Прочитано" aria-label="Прочитано">
+        ✓
+      </button>
+    </div>
+  `;
+}
+
+function renderShelf() {
+  const items = [...flatBooks(), ...flatFilms()];
+  const likedItems = items.filter((item) => getMark(item.id).liked);
+  const readItems = items.filter((item) => getMark(item.id).read);
+  const savedItems = items.filter((item) => {
+    const mark = getMark(item.id);
+    return mark.liked || mark.read;
+  });
+
+  shelfSummaryEl.innerHTML = `
+    <article class="summary-tile"><strong>${likedItems.length}</strong><span>понравилось</span></article>
+    <article class="summary-tile"><strong>${readItems.length}</strong><span>прочитано / просмотрено</span></article>
+  `;
+
+  shelfEl.innerHTML = savedItems.length ? savedItems.map((item) => {
+    const mark = getMark(item.id);
+    return `
+      <article class="shelf-card">
+        <div>
+          <p class="shelf-route">${item.routeTitle}</p>
+          <h3>${item.title}</h3>
+          <div class="shelf-tags">
+            ${item.kind === "фильм" ? "" : renderKind(item.kind)}
+            ${mark.liked ? "<span class=\"status-tag\" title=\"Нравится\" aria-label=\"Нравится\">♥</span>" : ""}
+            ${mark.read ? "<span class=\"status-tag\" title=\"Прочитано или просмотрено\" aria-label=\"Прочитано или просмотрено\">✓</span>" : ""}
+          </div>
+        </div>
+        <div class="book-actions">
+          <button class="mark-button ${mark.liked ? "is-active" : ""}" type="button" data-book-id="${item.id}" data-mark="liked" title="Нравится" aria-label="Нравится">♥</button>
+          <button class="mark-button ${mark.read ? "is-active" : ""}" type="button" data-book-id="${item.id}" data-mark="read" title="Прочитано или просмотрено" aria-label="Прочитано или просмотрено">✓</button>
+        </div>
+      </article>
+    `;
+  }).join("") : `<div class="empty-state"><p>Здесь пока пусто. Откройте любую книгу или фильм и отметьте, что они понравились, прочитаны или просмотрены.</p></div>`;
+}
+
+function bindRoutes() {
+  routesEl.addEventListener("click", (event) => {
+    const routeButton = event.target.closest(".route-toggle");
+    const bookButton = event.target.closest(".book-toggle");
+    const markButton = event.target.closest(".mark-button");
+
+    if (markButton) {
+      setMark(markButton.dataset.bookId, markButton.dataset.mark);
+      renderRoutes();
+      renderShelf();
+      return;
+    }
+
+    if (routeButton) {
+      const card = routeButton.closest(".route-card");
+      const open = card.classList.toggle("is-open");
+      routeButton.setAttribute("aria-expanded", String(open));
+    }
+
+    if (bookButton) {
+      const card = bookButton.closest(".book-card");
+      const open = card.classList.toggle("is-open");
+      bookButton.setAttribute("aria-expanded", String(open));
+    }
+  });
+}
+
+function bindFilters() {
+  filtersEl.addEventListener("click", (event) => {
+    const button = event.target.closest(".filter-button");
+    if (!button) return;
+    state.kind = button.dataset.kind;
+    renderFilters();
+    renderRoutes();
+    renderShelf();
+  });
+
+  searchEl.addEventListener("input", (event) => {
+    state.search = event.target.value.trim();
+    renderRoutes();
+    renderShelf();
+  });
+}
+
+function bindShelf() {
+  shelfEl.addEventListener("click", (event) => {
+    const markButton = event.target.closest(".mark-button");
+    if (!markButton) return;
+    setMark(markButton.dataset.bookId, markButton.dataset.mark);
+    renderRoutes();
+    renderShelf();
+  });
+}
+
+function bindFilms() {
+  if (!filmRoutesEl) return;
+  filmRoutesEl.addEventListener("click", (event) => {
+    const sectionButton = event.target.closest(".route-toggle");
+    const filmButton = event.target.closest(".book-toggle");
+    const markButton = event.target.closest(".mark-button");
+
+    if (markButton) {
+      setMark(markButton.dataset.bookId, markButton.dataset.mark);
+      renderFilms();
+      renderShelf();
+      return;
+    }
+
+    if (sectionButton) {
+      const card = sectionButton.closest(".route-card");
+      const open = card.classList.toggle("is-open");
+      sectionButton.setAttribute("aria-expanded", String(open));
+    }
+
+    if (filmButton) {
+      const card = filmButton.closest(".book-card");
+      const open = card.classList.toggle("is-open");
+      filmButton.setAttribute("aria-expanded", String(open));
+    }
+  });
+}
+
+function bindTabs() {
+  tabButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      tabButtons.forEach((item) => item.classList.remove("is-active"));
+      button.classList.add("is-active");
+      const booksActive = button.dataset.tab === "books";
+      const shelfActive = button.dataset.tab === "shelf";
+      bookOnlyBlocks.forEach((block) => block.classList.toggle("is-hidden", !booksActive));
+      booksPanel.classList.toggle("is-active", booksActive);
+      shelfPanel.classList.toggle("is-active", shelfActive);
+      filmsPanel.classList.toggle("is-active", button.dataset.tab === "films");
+    });
+  });
+}
+
+renderIntro();
+renderFilters();
+renderLegend();
+renderRoutes();
+renderFilms();
+renderShelf();
+bindRoutes();
+bindFilters();
+bindShelf();
+bindFilms();
+bindTabs();
+
+  </script>
+</body>
+</html>
